@@ -166,6 +166,7 @@ export const projects: Project[] = [
     stack: ["JavaScript", "HTML", "CSS", "Vercel"],
     github: "https://github.com/Chandanbh07/Tracepad",
     liveDemo: "https://tracepad-five.vercel.app/",
+    image: "/tracepad.png",
   },
   {
     title: "PolyCast",
