@@ -1,3 +1,4 @@
+
 export const profile = {
   name: "Chandanagouda Hiregoudra",
   initials: "CH",
@@ -30,63 +31,27 @@ export const about = {
 export const skillGroups = [
   {
     label: "Languages",
-    items: [
-      "C++",
-      "Java",
-      "Python",
-      "JavaScript",
-      "TypeScript"
-    ],
+    items: ["C++", "Java", "Python", "JavaScript", "TypeScript"],
   },
   {
     label: "Frontend",
-    items: [
-      "React",
-      "Next.js",
-      "HTML",
-      "CSS",
-      "Tailwind CSS",
-      "React Native"
-    ],
+    items: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS", "React Native"],
   },
   {
     label: "Backend",
-    items: [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "WebSockets"
-    ],
+    items: ["Node.js", "Express.js", "REST APIs", "WebSockets"],
   },
   {
     label: "Databases",
-    items: [
-      "PostgreSQL",
-      "MongoDB",
-      "Prisma",
-      "Supabase",
-      "SQL"
-    ],
+    items: ["PostgreSQL", "MongoDB", "Prisma", "Supabase", "SQL"],
   },
   {
     label: "Blockchain",
-    items: [
-      "Ethereum",
-      "Solidity",
-      "Hardhat",
-      "Web3"
-    ],
+    items: ["Ethereum", "Solidity", "Hardhat", "Web3"],
   },
   {
     label: "Tools",
-    items: [
-      "Git",
-      "GitHub",
-      "Docker",
-      "Postman",
-      "Vercel",
-      "VS Code"
-    ],
+    items: ["Git", "GitHub", "Docker", "Postman", "Vercel", "VS Code"],
   },
 ];
 
@@ -103,7 +68,7 @@ export const experiences = [
       "Implemented Graph Attention Networks (GAT) and Label-Guided Spatial Attention (LGSA) to model semantic label relationships and improve attribute localization.",
       "Integrated ResNet-50 with hierarchical prediction heads and a Composite Hierarchical Loss to enforce parent-child consistency.",
       "Evaluated the framework on Fashionpedia and Fashion Product Images datasets, achieving Micro-F1 scores of 0.6634 and 0.8816 while eliminating attribute-level hierarchy violations.",
-      "Performed benchmarking, ablation studies, and comparative analysis against CNN, graph-based, and transformer-based architectures."
+      "Performed benchmarking, ablation studies, and comparative analysis against CNN, graph-based, and transformer-based architectures.",
     ],
     stack: [
       "Python",
@@ -119,10 +84,9 @@ export const experiences = [
       "Pandas",
       "Scikit-learn",
       "Git",
-      "GitHub"
+      "GitHub",
     ],
   },
-
   {
     title: "Full Stack Developer",
     org: "Academic & Personal Projects",
@@ -135,7 +99,7 @@ export const experiences = [
       "Developed PolyCast, a decentralized prediction market platform featuring authentication, real-time WebSocket updates, blockchain integration, and order management.",
       "Designed scalable REST APIs, database schemas, authentication systems, and reusable UI components following clean architecture principles.",
       "Integrated PostgreSQL, MongoDB, Prisma ORM, Supabase, Docker, and Vercel for efficient development, deployment, and cloud hosting.",
-      "Collaborated using Git and GitHub while following modern development workflows, debugging, testing, and performance optimization practices."
+      "Collaborated using Git and GitHub while following modern development workflows, debugging, testing, and performance optimization practices.",
     ],
     stack: [
       "React",
@@ -151,7 +115,7 @@ export const experiences = [
       "Docker",
       "Git",
       "GitHub",
-      "Vercel"
+      "Vercel",
     ],
   },
 ];
@@ -181,8 +145,6 @@ export const experiences = [
 //   ],
 // };
 
-
-
 export interface Project {
   title: string;
   category: string;
@@ -195,6 +157,16 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    title: "Tracepad",
+    category: "Developer Tools • Full Stack",
+    accent: "blue",
+    description:
+      "A browser-based multi-language code editor with an integrated console, clickable error locations, local autosave, and shareable snapshots. Runs Python, JavaScript, and SQLite directly in the browser, with private-workspace execution for languages like Java, C++, Go, Rust, TypeScript, and Node.js.",
+    stack: ["JavaScript", "HTML", "CSS", "Vercel"],
+    github: "https://github.com/Chandanbh07/Tracepad",
+    liveDemo: "https://tracepad-five.vercel.app/",
+  },
   {
     title: "PolyCast",
     category: "Blockchain • Full Stack",
@@ -211,60 +183,39 @@ export const projects: Project[] = [
       "Supabase",
       "WebSockets",
       "Blockchain",
-      "Tailwind CSS"
+      "Tailwind CSS",
     ],
     github: "https://github.com/Chandanbh07/PolyCast",
     liveDemo: "https://poly-cast-frontend.vercel.app/",
     // image: "/polycast.png",
   },
-
   {
     title: "Learning Management System",
     category: "Full Stack",
     accent: "blue",
     description:
       "A MERN-based Learning Management System featuring authentication, role-based access control, course management, and progress tracking with a responsive user interface.",
-    stack: [
-      "React",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "JWT"
-    ],
+    stack: ["React", "Node.js", "Express", "MongoDB", "JWT"],
     github: "https://github.com/Chandanbh07/LMS",
-    
   },
-
   {
     title: "Sentiment Analysis of Indian Political Tweets",
     category: "Machine Learning",
     accent: "green",
     description:
       "Research project comparing LSTM and RNN models with TF-IDF and Word2Vec embeddings for political tweet sentiment classification, achieving up to 83% accuracy.",
-    stack: [
-      "Python",
-      "TensorFlow",
-      "LSTM",
-      "RNN",
-      "NLP"
-    ],
-    github: "https://github.com/Chandanbh07/Sentiment-Analysis-of-Indian-IPT-main",
-    
+    stack: ["Python", "TensorFlow", "LSTM", "RNN", "NLP"],
+    github:
+      "https://github.com/Chandanbh07/Sentiment-Analysis-of-Indian-IPT-main",
   },
-
   {
     title: "Cine Stream",
     category: "Mobile App",
     accent: "violet",
     description:
       "A cross-platform React Native movie streaming application featuring responsive UI, reusable components, and smooth navigation for Android and iOS.",
-    stack: [
-      "React Native",
-      "Expo",
-      "JavaScript"
-    ],
+    stack: ["React Native", "Expo", "JavaScript"],
     github: "https://github.com/Chandanbh07/Cinestream",
-    
   },
 ];
 
