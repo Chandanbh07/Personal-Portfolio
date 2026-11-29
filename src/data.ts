@@ -187,7 +187,7 @@ export const projects: Project[] = [
     ],
     github: "https://github.com/Chandanbh07/PolyCast",
     liveDemo: "https://poly-cast-frontend.vercel.app/",
-    // image: "/polycast.png",
+    image: "/polycast.png",
   },
   {
     title: "Learning Management System",
