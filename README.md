@@ -23,7 +23,7 @@ Computer Science and Engineering graduate and full stack developer based in Bang
 
 ## Portfolio features
 
-- Responsive dark design with locally hosted sculptural editorial artwork, slow cinematic motion, gentle cursor parallax, consistent editorial layouts and coordinated scroll reveals and GSAP animations.
+- Responsive dark design with locally hosted layered sculptural artwork, slow cinematic motion, gentle cursor parallax, consistent editorial layouts and coordinated scroll reveals and GSAP animations.
 - Featured project screenshots, live demos and source repositories.
 - About, technical skills, research experience, education, certifications and research publication.
 - Interactive terminal available from the main navigation and hero. Type `help` to discover commands including `projects`, `skills`, `experience`, `education` and `resume`.
@@ -72,7 +72,7 @@ Vite generates the production site in `dist/`, ready for deployment on Vercel.
 | `src/data.ts` | Profile, skills, experience, education, project links, certifications and publication |
 | `src/components/Hero.tsx` | Hero layout and terminal launch |
 | `src/components/Header.tsx` | Fixed global navigation |
-| `public/hero-sculpture.webp` | Original sculptural hero artwork |
+| `public/hero-strata.webp` | Original layered sculptural hero artwork |
 | `public/resume.pdf` | Downloadable résumé |
 | `public/tracepad.png`, `public/polycast.png` | Featured project screenshots |
 | `src/components/Contact.tsx` | EmailJS contact form |

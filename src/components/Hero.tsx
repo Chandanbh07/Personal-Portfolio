@@ -75,11 +75,12 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
             <span className="h-px w-8 bg-current" />
             {profile.role} · {profile.location}
           </p>
-          <h1 className="hero-reveal font-display font-normal text-[clamp(2.9rem,11vw,4.5rem)] sm:text-[clamp(4.8rem,7.3vw,7.25rem)] leading-[0.86] tracking-[-0.035em] text-text-primary">
+          <h1 className="hero-reveal font-body font-normal text-[clamp(2.25rem,9.5vw,3.75rem)] sm:text-[clamp(3.75rem,5.6vw,5.3rem)] leading-[0.97] tracking-[-0.055em] text-text-primary">
             <span className="block">{firstName}</span>
-            <span className="block italic text-[#d0d1d5]">{lastName.join(" ")}</span>
+            <span className="block mt-1 font-display italic text-[1.2em] tracking-[-0.025em] text-[#d0d1d5]">{lastName.join(" ")}</span>
           </h1>
-          <p className="hero-reveal mt-7 max-w-[430px] text-base sm:text-lg leading-relaxed text-muted">
+          <div className="hero-reveal hero-spectrum mt-7" aria-hidden="true" />
+          <p className="hero-reveal mt-6 max-w-[430px] text-base sm:text-lg leading-relaxed text-muted">
             {profile.tagline}
           </p>
           <div className="hero-reveal mt-8 flex flex-wrap gap-3">

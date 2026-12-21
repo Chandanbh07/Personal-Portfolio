@@ -86,7 +86,7 @@ body {
   .hero-sculpture-parallax { inset: -18px; will-change: transform; }
 }
 .hero-sculpture-image {
-  background: url('/hero-sculpture.webp') center right / cover no-repeat;
+  background: url('/hero-strata.webp') center right / cover no-repeat;
   transform-origin: 76% 45%;
   animation: sculpture-drift 18s ease-in-out infinite alternate;
 }
@@ -95,7 +95,7 @@ body {
   inset: 0;
   content: "";
   background:
-    linear-gradient(90deg, #0a0a0b 0%, #0a0a0b40 40%, transparent 66%),
+    linear-gradient(90deg, #0a0a0b 0%, #0a0a0bc9 34%, #0a0a0b4d 50%, transparent 72%),
     linear-gradient(180deg, transparent 75%, #0a0a0b 100%);
 }
 @keyframes sculpture-drift {
@@ -106,7 +106,7 @@ body {
   .hero-sculpture-image { animation: none; transform: none; }
 }
 .hero-grid {
-  opacity: .20;
+  opacity: .10;
   background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), #b9b9c22e calc(25% - 1px), #b9b9c22e 25%);
   mask-image: linear-gradient(90deg, #000, transparent 90%);
 }
@@ -237,8 +237,15 @@ body {
   position: absolute;
   inset: auto 0 -1px;
   height: 1px;
-  background: #c9c9d1;
+  background: linear-gradient(90deg, #7baeb5, #b9a68a);
   opacity: .65;
   transform-origin: left center;
   pointer-events: none;
+}
+
+.hero-spectrum {
+  width: min(220px, 58%);
+  height: 2px;
+  background: linear-gradient(90deg, #76a9b6 0%, #a5aaa0 50%, #c8a078 100%);
+  opacity: .85;
 }
