@@ -16,7 +16,7 @@ export const about = {
   eyebrow: "About Me",
   heading: "Building modern web & blockchain applications",
   paragraphs: [
-    "Hi, I'm Chandanagouda, a passionate Full Stack Developer from India with a strong interest in building scalable web applications, blockchain products, and modern user experiences.",
+    "Hi, I'm Chandanagouda, a Computer Science and Engineering graduate from KLE Technological University. I enjoy building full-stack web applications, blockchain products, and modern user experiences.",
     "I primarily work with React, TypeScript, Node.js, Express.js, PostgreSQL, Prisma, MongoDB, and Tailwind CSS. I enjoy designing clean architectures, developing REST APIs, and creating responsive interfaces that prioritize performance and usability.",
     "I'm constantly exploring emerging technologies such as Web3, AI, and cloud computing through hands-on projects. I'm currently seeking Software Engineer opportunities where I can contribute, learn, and solve real-world engineering challenges.",
   ],
@@ -87,63 +87,14 @@ export const experiences = [
       "GitHub",
     ],
   },
-  {
-    title: "Full Stack Developer",
-    org: "Academic & Personal Projects",
-    location: "India",
-    period: "2022 - 2026",
-    description:
-      "Designed and developed production-style web applications ranging from MERN platforms to blockchain-powered prediction markets, applying modern software engineering practices across frontend, backend, databases, authentication, and deployment.",
-    points: [
-      "Built responsive full-stack applications using React, Next.js, TypeScript, Node.js, Express.js, PostgreSQL, MongoDB, Prisma, and Supabase.",
-      "Developed PolyCast, a decentralized prediction market platform featuring authentication, real-time WebSocket updates, blockchain integration, and order management.",
-      "Designed scalable REST APIs, database schemas, authentication systems, and reusable UI components following clean architecture principles.",
-      "Integrated PostgreSQL, MongoDB, Prisma ORM, Supabase, Docker, and Vercel for efficient development, deployment, and cloud hosting.",
-      "Collaborated using Git and GitHub while following modern development workflows, debugging, testing, and performance optimization practices.",
-    ],
-    stack: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "Express.js",
-      "PostgreSQL",
-      "MongoDB",
-      "Prisma",
-      "Supabase",
-      "WebSockets",
-      "Docker",
-      "Git",
-      "GitHub",
-      "Vercel",
-    ],
-  },
 ];
 
-// export const experience = {
-//   title: "Full Stack Developer",
-//   org: "Academic & Personal Projects",
-//   location: "India",
-//   period: "2022 — Present",
-//   description:
-//     "Designed and developed production-style web applications ranging from MERN platforms to blockchain-powered prediction markets, while applying software engineering best practices throughout the development lifecycle.",
-//   points: [
-//     "Built responsive full-stack applications using React, TypeScript, Node.js, Express.js, PostgreSQL, MongoDB, and Prisma.",
-//     "Developed a decentralized prediction market platform with authentication, real-time market updates, and blockchain integration.",
-//     "Designed REST APIs, database schemas, authentication systems, and reusable UI components.",
-//     "Used Git, GitHub, Docker, and Vercel for version control, deployment, and collaboration.",
-//   ],
-//   stack: [
-//     "React",
-//     "TypeScript",
-//     "Node.js",
-//     "Express",
-//     "PostgreSQL",
-//     "Prisma",
-//     "MongoDB",
-//     "Docker",
-//   ],
-// };
+export const education = {
+  degree: "Bachelor of Engineering in Computer Science and Engineering",
+  institution: "KLE Technological University",
+  location: "Hubli, India",
+  period: "Nov 2022 – Jun 2026",
+};
 
 export interface Project {
   title: string;

@@ -15,7 +15,7 @@ const fadeUp = {
 
 export default function About() {
   return (
-    <section id="about" className="bg-bg py-16 md:py-24 scroll-mt-24">
+    <section id="about" className="bg-bg py-14 md:py-20 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial="hidden"
@@ -27,7 +27,7 @@ export default function About() {
           {/* Left Content */}
           <div className="md:col-span-7">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-stroke" />
+              <span className="w-8 h-px bg-sky-300/60" />
               <span className="text-xs uppercase tracking-[0.3em] text-muted">
                 {about.eyebrow}
               </span>
@@ -77,13 +77,13 @@ export default function About() {
                   duration: 0.6,
                   delay: index * 0.08,
                 }}
-                className="rounded-3xl border border-stroke bg-surface/80 backdrop-blur-sm p-6 text-center transition-all duration-300 hover:border-white/20 hover:shadow-2xl cursor-default"
+                className="portfolio-card rounded-2xl p-5 sm:p-6"
               >
-                <span className="block text-3xl md:text-4xl font-display italic text-text-primary">
+                <span className="block text-3xl md:text-4xl font-display italic text-sky-200">
                   {stat.value}
                 </span>
 
-                <span className="block mt-3 text-xs uppercase tracking-wider text-muted">
+                <span className="block mt-2 text-xs text-muted">
                   {stat.label}
                 </span>
               </motion.div>

@@ -6,6 +6,7 @@ import {
   about,
   skillGroups,
   experiences,
+  education,
   projects,
   certifications,
   publication,
@@ -44,6 +45,7 @@ function buildOutput(rawCommand: string): string[] {
         "about",
         "skills",
         "experience",
+        "education",
         "projects",
         "certifications",
         "contact",
@@ -89,6 +91,14 @@ function buildOutput(rawCommand: string): string[] {
         ...exp.points.map((p) => `• ${p}`),
         "",
       ]);
+
+    case "education":
+      return [
+        education.degree,
+        education.institution,
+        education.location,
+        education.period,
+      ];
 
     case "projects":
       return projects.flatMap((project) => [
@@ -419,6 +429,7 @@ export default function TerminalModal({
           "about",
           "skills",
           "experience",
+          "education",
           "projects",
           "certifications",
           "contact",

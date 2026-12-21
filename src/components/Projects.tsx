@@ -39,18 +39,18 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       }}
       viewport={{ once: true }}
       variants={fadeUp}
-      className="rounded-3xl border border-stroke bg-surface overflow-hidden h-full flex flex-col transition-colors hover:border-sky-300/30"
+      className="portfolio-card rounded-2xl overflow-hidden h-full flex flex-col"
     >
       {/* Screenshot */}
       {project.image && (
-        <div className="relative aspect-video overflow-hidden border-b border-stroke group bg-bg">
+        <div className="relative aspect-video overflow-hidden rounded-xl border border-stroke group bg-bg m-3 md:m-4 mb-0 md:mb-0">
           <img
             src={project.image}
             alt={project.title}
             loading="lazy"
             className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+
         </div>
       )}
 
@@ -61,14 +61,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             style={{ backgroundColor: dotColor }}
           />
           <span
-            className="text-xs uppercase tracking-[0.2em]"
+            className="text-xs font-medium"
             style={{ color: dotColor }}
           >
             {project.category}
           </span>
         </div>
 
-        <h3 className="text-2xl font-display italic text-text-primary mb-3">
+        <h3 className="text-xl md:text-2xl font-medium tracking-tight text-text-primary mb-3">
           {project.title}
         </h3>
 
@@ -80,7 +80,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="text-xs px-3 py-1.5 rounded-full bg-stroke/40 border border-stroke text-text-primary/90"
+              className="text-xs px-3 py-1.5 rounded-md bg-stroke/40 border border-stroke text-text-primary/90"
             >
               {tech}
             </span>
@@ -93,7 +93,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.liveDemo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-sky-200 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-sky-200 transition-colors"
             >
               Live demo <span aria-hidden>↗</span>
             </a>
@@ -121,7 +121,7 @@ export default function Projects() {
   const otherProjects = projects.filter((project) => !project.image);
 
   return (
-    <section id="work" className="bg-bg py-16 md:py-24 scroll-mt-24">
+    <section id="work" className="bg-bg py-14 md:py-20 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <motion.div
@@ -133,7 +133,7 @@ export default function Projects() {
           className="mb-12 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-stroke" />
+            <span className="w-8 h-px bg-sky-300/60" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Selected Work
             </span>
@@ -151,7 +151,7 @@ export default function Projects() {
 
         {/* Featured Projects (with images) */}
         {featuredProjects.length > 0 && (
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             {featuredProjects.map((project, index) => (
               <ProjectCard
                 key={project.title}

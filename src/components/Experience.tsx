@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { experiences } from "../data";
+import { GraduationCap } from "lucide-react";
+import { education, experiences } from "../data";
 
 export default function Experience() {
   return (
-    <section id="experience" className="bg-bg py-16 md:py-24 scroll-mt-24">
+    <section id="experience" className="bg-bg py-14 md:py-20 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
@@ -14,18 +15,18 @@ export default function Experience() {
           className="mb-10 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-stroke" />
+            <span className="w-8 h-px bg-sky-300/60" />
             <span className="text-xs uppercase tracking-[0.3em] text-muted">
               Experience
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-medium tracking-tight text-text-primary mb-3">
-            Where I've <span className="font-display italic">worked</span>
+            Experience & <span className="font-display italic">education</span>
           </h2>
 
           <p className="text-sm md:text-base text-muted max-w-lg">
-            My professional, research, and development journey.
+            My research internship and academic background.
           </p>
         </motion.div>
 
@@ -53,7 +54,7 @@ export default function Experience() {
                       duration: 0.2,
                     },
                   }}
-                  className="rounded-3xl border border-stroke bg-surface p-5 sm:p-6 md:p-8 transition-all duration-300 hover:border-white/20"
+                  className="portfolio-card rounded-2xl p-5 sm:p-6 md:p-8"
                 >
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
                     <div>
@@ -61,15 +62,8 @@ export default function Experience() {
                         {experience.title}
                       </h3>
 
-                      <span
-  className={`font-semibold ${
-    experience.location.includes("Sweden")
-      ? "text-[#89AACC]"
-      : "text-text-primary"
-  }`}
->
-  {experience.location}
-</span>
+                      <p className="mt-1 font-medium text-sky-200">{experience.org}</p>
+                      <p className="mt-1 text-sm text-muted">{experience.location}</p>
                     </div>
 
                     <span className="self-start whitespace-nowrap rounded-full border border-stroke bg-stroke/40 px-3 py-1.5 text-xs text-text-primary">
@@ -108,6 +102,21 @@ export default function Experience() {
             ))}
           </div>
         </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="portfolio-card mt-8 rounded-2xl p-5 sm:p-7 flex items-start gap-4 sm:gap-6"
+        >
+          <div className="section-icon shrink-0"><GraduationCap size={23} /></div>
+          <div className="min-w-0 flex-1">
+            <p className="mb-2 text-xs uppercase tracking-wider text-sky-200">Education</p>
+            <h3 className="text-xl font-medium text-text-primary">{education.degree}</h3>
+            <p className="mt-2 text-sm text-muted">{education.institution} · {education.location}</p>
+            <p className="mt-2 text-sm text-muted">{education.period}</p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

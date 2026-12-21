@@ -50,7 +50,7 @@ function SectionHeading({
         transition={{ duration: 0.7 }}
       >
         <div className="flex items-center gap-3 mb-4">
-          <span className="w-8 h-px bg-white/20" />
+          <span className="w-8 h-px bg-sky-300/60" />
 
           <span className="text-xs uppercase tracking-[0.3em] text-white/55">
             {eyebrow}
@@ -141,7 +141,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative bg-bg py-20 md:py-28 scroll-mt-24"
+      className="relative bg-bg py-14 md:py-20 scroll-mt-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -151,7 +151,7 @@ export default function Contact() {
           subtitle="Have a project in mind or just want to connect? I'd love to hear from you."
         />
 
-        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-14">
+        <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 md:gap-12">
 
           {/* Contact Info */}
           <motion.div
@@ -224,7 +224,7 @@ export default function Contact() {
             }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="flex flex-col gap-5 rounded-3xl border border-stroke bg-surface/80 backdrop-blur-sm p-8 transition-all duration-300 hover:border-white/20 hover:shadow-2xl"
+            className="flex flex-col gap-5 rounded-2xl portfolio-card p-5 md:p-8"
           >
             <div className="grid md:grid-cols-2 gap-5">
               <input

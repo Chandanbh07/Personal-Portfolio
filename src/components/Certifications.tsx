@@ -12,8 +12,8 @@ const fadeUp = {
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="bg-bg py-16 md:py-24 scroll-mt-24">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16">
+    <section id="certifications" className="bg-bg py-14 md:py-20 scroll-mt-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial="hidden"
           whileInView="show"
@@ -22,7 +22,7 @@ export default function Certifications() {
           className="mb-10 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-stroke" />
+            <span className="w-8 h-px bg-sky-300/60" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Certifications
             </span>
@@ -43,7 +43,7 @@ export default function Certifications() {
               whileInView="show"
               viewport={{ once: true, margin: "-100px" }}
               variants={fadeUp}
-              className="flex items-center gap-6 p-4 sm:p-5 rounded-[40px] sm:rounded-full bg-surface/30 hover:bg-surface border border-stroke transition-colors duration-300"
+              className="flex items-center gap-6 p-4 sm:p-5 rounded-2xl portfolio-card"
             >
               <span className="w-11 h-11 rounded-full accent-gradient shrink-0 flex items-center justify-center text-bg text-sm font-medium">
                 {cert.issuer.charAt(0)}
@@ -69,7 +69,7 @@ export default function Certifications() {
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
           variants={fadeUp}
-          className="group block rounded-3xl border border-stroke bg-surface p-6 md:p-8 hover:border-white/20 transition-colors duration-300"
+          className="group block rounded-2xl portfolio-card p-6 md:p-8"
         >
           <span className="text-xs text-muted uppercase tracking-[0.3em]">
             Published Paper

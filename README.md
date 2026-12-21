@@ -1,6 +1,6 @@
 # Chandanagouda Hiregoudra
 
-Full Stack Developer based in Bangalore, India. I build responsive web applications, developer tools, blockchain products and machine learning projects.
+Computer Science and Engineering graduate and full stack developer based in Bangalore, India. I build responsive web applications, developer tools, blockchain products and machine learning projects.
 
 [**View live portfolio**](https://chandanagouda.vercel.app/) · [Download résumé](https://chandanagouda.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/chandanagouda-hiregoudra-130a9a2b3/)
 
@@ -25,8 +25,8 @@ Full Stack Developer based in Bangalore, India. I build responsive web applicati
 
 - Responsive dark design with a locally hosted animated galaxy SVG and GSAP animations.
 - Featured project screenshots, live demos and source repositories.
-- About, technical skills, professional experience, certifications and research publication.
-- Interactive terminal available from the main navigation and hero. Type `help` to discover commands including `projects`, `skills`, `experience` and `resume`.
+- About, technical skills, research experience, education, certifications and research publication.
+- Interactive terminal available from the main navigation and hero. Type `help` to discover commands including `projects`, `skills`, `experience`, `education` and `resume`.
 - Downloadable résumé and EmailJS-powered contact form.
 
 ## Technology
@@ -69,7 +69,7 @@ Vite generates the production site in `dist/`, ready for deployment on Vercel.
 
 | File | Purpose |
 | --- | --- |
-| `src/data.ts` | Profile, skills, experience, project links, certifications and publication |
+| `src/data.ts` | Profile, skills, experience, education, project links, certifications and publication |
 | `src/components/Hero.tsx` | Hero layout and terminal launch |
 | `src/components/Header.tsx` | Fixed global navigation |
 | `public/hero-galaxy.svg` | Animated galaxy artwork for hero and footer |

@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --bg: 0 0% 4%;
-  --surface: 0 0% 8%;
-  --text: 0 0% 96%;
-  --muted: 210 9% 68%;
-  --stroke: 215 12% 19%;
+  --bg: 218 24% 6%;
+  --surface: 218 22% 10%;
+  --text: 210 20% 96%;
+  --muted: 215 15% 72%;
+  --stroke: 215 20% 19%;
   --accent: 0 0% 96%;
 }
 
@@ -80,4 +80,37 @@ body {
 }
 .footer-art {
   background: linear-gradient(180deg, hsl(var(--bg)) 0%, rgba(0, 0, 0, .38) 40%, rgba(0, 0, 0, .32) 100%), url('/hero-galaxy.svg') center 35% / cover no-repeat;
+}
+
+/* Shared section rhythm and a restrained cool accent. */
+main > section:not(#home) {
+  border-top: 1px solid hsl(var(--stroke) / .65);
+}
+main > section:nth-of-type(odd):not(#home) {
+  background: #0d1118;
+}
+main > section:not(#home) h2 .font-display {
+  color: #a9c8e0;
+}
+main > section:not(#home) .tracking-\[0\.3em\] {
+  color: #a9c8e0;
+}
+.portfolio-card {
+  background: hsl(var(--surface));
+  border: 1px solid hsl(var(--stroke));
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.portfolio-card:hover {
+  border-color: #40556d;
+  background-color: #151e2a;
+}
+.section-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid #30465a;
+  background: #1a2939;
+  color: #b1d0e8;
 }

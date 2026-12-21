@@ -6,6 +6,7 @@ import {
   about,
   skillGroups,
   experiences,
+  education,
   projects,
   certifications,
   publication,
@@ -39,7 +40,8 @@ function buildOutput(rawCommand: string): string[] {
         "whoami          Show profile",
         "about           About me",
         "skills          Technical skills",
-        "experience      Professional experience",
+        "experience      Research internship",
+        "education       Academic background",
         "projects        View projects",
         "certifications  Certificates & publication",
         "contact         Contact information",
@@ -95,6 +97,14 @@ function buildOutput(rawCommand: string): string[] {
         `Stack: ${exp.stack.join(", ")}`,
         "",
       ]);
+
+    case "education":
+      return [
+        education.degree,
+        education.institution,
+        education.location,
+        education.period,
+      ];
 
     case "projects":
       return projects.flatMap((project) => [
@@ -160,6 +170,7 @@ function buildOutput(rawCommand: string): string[] {
         "about",
         "skills",
         "experience",
+        "education",
         "projects",
         "certifications",
         "contact",
@@ -433,6 +444,7 @@ export default function Terminal() {
           "about",
           "skills",
           "experience",
+          "education",
           "projects",
           "certifications",
           "contact",
