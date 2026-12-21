@@ -75,7 +75,8 @@ body {
 .hero-shell {
   background: radial-gradient(ellipse at 78% 45%, #13263a 0%, #0b1320 30%, #0a0c10 67%, hsl(var(--bg)) 100%);
 }
-.hero-orbit {
+.hero-fallback {
+  background: url('/hero-orbit.svg') center / min(100vw, 780px) auto no-repeat;
   filter: drop-shadow(0 0 35px rgba(93, 153, 206, 0.17));
   animation: orbit-float 8s ease-in-out infinite;
 }
@@ -85,7 +86,4 @@ body {
 }
 .footer-art {
   background: linear-gradient(90deg, #080a0f 10%, rgba(8, 10, 15, .8) 60%, rgba(8, 10, 15, .65)), url('/hero-orbit.svg') right center / auto 170% no-repeat;
-}
-@media (max-width: 1023px) {
-  .hero-orbit { max-height: 310px; }
 }
