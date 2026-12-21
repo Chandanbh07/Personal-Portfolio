@@ -23,7 +23,7 @@ Full Stack Developer based in Bangalore, India. I build responsive web applicati
 
 ## Portfolio features
 
-- Responsive dark design with the original cinematic video integration, locally hosted SVG fallback and GSAP animations.
+- Responsive dark design with a locally hosted animated galaxy SVG and GSAP animations.
 - Featured project screenshots, live demos and source repositories.
 - About, technical skills, professional experience, certifications and research publication.
 - Interactive terminal available from the main navigation and hero. Type `help` to discover commands including `projects`, `skills`, `experience` and `resume`.
@@ -70,8 +70,9 @@ Vite generates the production site in `dist/`, ready for deployment on Vercel.
 | File | Purpose |
 | --- | --- |
 | `src/data.ts` | Profile, skills, experience, project links, certifications and publication |
-| `src/components/Hero.tsx` | Hero layout, navigation and terminal launch |
-| `public/hero-orbit.svg` | Local hero fallback and footer artwork |
+| `src/components/Hero.tsx` | Hero layout and terminal launch |
+| `src/components/Header.tsx` | Fixed global navigation |
+| `public/hero-galaxy.svg` | Animated galaxy artwork for hero and footer |
 | `public/resume.pdf` | Downloadable résumé |
 | `public/tracepad.png`, `public/polycast.png` | Featured project screenshots |
 | `src/components/Contact.tsx` | EmailJS contact form |

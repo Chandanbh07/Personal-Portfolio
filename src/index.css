@@ -71,19 +71,13 @@ body {
   outline-offset: 2px;
 }
 
-/* Local artwork remains available even when third-party media is unavailable. */
+/* The artwork is bundled with the site and has its own reduced-motion rules. */
 .hero-shell {
-  background: radial-gradient(ellipse at 78% 45%, #13263a 0%, #0b1320 30%, #0a0c10 67%, hsl(var(--bg)) 100%);
+  background: #010203;
 }
-.hero-fallback {
-  background: url('/hero-orbit.svg') center / min(100vw, 780px) auto no-repeat;
-  filter: drop-shadow(0 0 35px rgba(93, 153, 206, 0.17));
-  animation: orbit-float 8s ease-in-out infinite;
-}
-@keyframes orbit-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
+.galaxy-art {
+  background: url('/hero-galaxy.svg') center center / cover no-repeat;
 }
 .footer-art {
-  background: linear-gradient(90deg, #080a0f 10%, rgba(8, 10, 15, .8) 60%, rgba(8, 10, 15, .65)), url('/hero-orbit.svg') right center / auto 170% no-repeat;
+  background: linear-gradient(180deg, hsl(var(--bg)) 0%, rgba(0, 0, 0, .38) 40%, rgba(0, 0, 0, .32) 100%), url('/hero-galaxy.svg') center 35% / cover no-repeat;
 }

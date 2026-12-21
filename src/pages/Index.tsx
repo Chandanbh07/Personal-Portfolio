@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import Hero from "../components/Hero";
+import Header from "../components/Header";
 import About from "../components/About";
 import Skills from "../components/Skills";
 import Experience from "../components/Experience";
@@ -15,7 +16,8 @@ export default function Index() {
 
   return (
     <>
-      <main className="bg-bg">
+      <Header onOpenTerminal={() => setTerminalOpen(true)} />
+      <main className="bg-bg overflow-x-clip">
         <Hero onOpenTerminal={() => setTerminalOpen(true)} />
 
         <Projects />

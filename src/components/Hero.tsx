@@ -1,17 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import Hls from "hls.js";
 import { ArrowDown, ArrowUpRight, Download, Terminal } from "lucide-react";
 import { profile } from "../data";
-
-const HLS_SRC = "https://stream.mux.com/Aa02T7oM1wH5Mk5EEVDYhbZ1ChcdhRsS2m1NYyx4Ua1g.m3u8";
-
-const NAV_LINKS = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
-];
 
 interface HeroProps {
   onOpenTerminal: () => void;
@@ -19,37 +9,6 @@ interface HeroProps {
 
 export default function Hero({ onOpenTerminal }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [videoReady, setVideoReady] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const showFallback = () => setVideoReady(false);
-    video.addEventListener("error", showFallback);
-    let hls: Hls | undefined;
-
-    if (video.canPlayType("application/vnd.apple.mpegurl")) {
-      video.src = HLS_SRC;
-    } else if (Hls.isSupported()) {
-      hls = new Hls();
-      hls.on(Hls.Events.ERROR, (_event, data) => {
-        if (data.fatal) {
-          showFallback();
-          hls?.stopLoad();
-        }
-      });
-      hls.loadSource(HLS_SRC);
-      hls.attachMedia(video);
-    }
-
-    return () => {
-      video.removeEventListener("error", showFallback);
-      hls?.destroy();
-      video.removeAttribute("src");
-    };
-  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -68,34 +27,10 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
   return (
     <section ref={heroRef} id="home" className="hero-shell relative isolate min-h-[100svh] overflow-hidden flex items-center">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className={`absolute inset-0 hero-fallback transition-opacity duration-700 ${videoReady ? "opacity-0" : "opacity-100"}`} />
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          onPlaying={() => setVideoReady(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${videoReady ? "opacity-100" : "opacity-0"}`}
-        />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 galaxy-art" />
+        <div className="absolute inset-0 bg-black/20" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-bg to-transparent" />
       </div>
-      <nav aria-label="Main navigation" className="fixed top-0 left-0 right-0 z-50 flex justify-center px-2 pt-4 md:pt-6">
-        <div className="flex items-center gap-0.5 sm:gap-2 rounded-full border border-white/15 bg-surface/90 p-1.5 sm:p-2 backdrop-blur-xl shadow-xl shadow-black/20">
-          <a href="#home" aria-label="Home" className="grid h-8 w-8 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-full border border-sky-300/40 font-display italic text-sky-200">
-            {profile.initials}
-          </a>
-          {NAV_LINKS.map((link) => (
-            <a key={link.label} href={link.href} className="rounded-full px-1.5 sm:px-3 py-2 text-[11px] sm:text-sm text-muted hover:bg-white/5 hover:text-white transition-colors">
-              {link.label}
-            </a>
-          ))}
-          <button type="button" onClick={onOpenTerminal} className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 sm:px-4 py-2 text-xs sm:text-sm text-white hover:bg-sky-300/20 transition-colors" aria-label="Open interactive terminal">
-            <Terminal size={15} /> <span className="hidden sm:inline">Terminal</span>
-          </button>
-        </div>
-      </nav>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8 pt-32 pb-24 text-center">
         <div>
