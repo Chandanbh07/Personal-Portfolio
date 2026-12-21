@@ -23,7 +23,7 @@ Computer Science and Engineering graduate and full stack developer based in Bang
 
 ## Portfolio features
 
-- Responsive dark design with locally hosted animated SVG artwork and GSAP animations.
+- Responsive dark design with a locally hosted mountain panorama and animated lighting and GSAP animations.
 - Featured project screenshots, live demos and source repositories.
 - About, technical skills, research experience, education, certifications and research publication.
 - Interactive terminal available from the main navigation and hero. Type `help` to discover commands including `projects`, `skills`, `experience`, `education` and `resume`.
@@ -72,8 +72,7 @@ Vite generates the production site in `dist/`, ready for deployment on Vercel.
 | `src/data.ts` | Profile, skills, experience, education, project links, certifications and publication |
 | `src/components/Hero.tsx` | Hero layout and terminal launch |
 | `src/components/Header.tsx` | Fixed global navigation |
-| `public/hero-prism.svg` | Animated developer prism artwork for the hero |
-| `public/hero-galaxy.svg` | Animated galaxy artwork for the footer |
+| `public/hero-mountains.webp` | Original mountain panorama for the hero and footer |
 | `public/resume.pdf` | Downloadable résumé |
 | `public/tracepad.png`, `public/polycast.png` | Featured project screenshots |
 | `src/components/Contact.tsx` | EmailJS contact form |

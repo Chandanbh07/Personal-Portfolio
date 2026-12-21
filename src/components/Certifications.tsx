@@ -22,7 +22,7 @@ export default function Certifications() {
           className="mb-10 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-violet-300/60" />
+            <span className="w-8 h-px bg-sky-300/60" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Certifications
             </span>

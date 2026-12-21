@@ -93,7 +93,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.liveDemo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-violet-200 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-sky-200 transition-colors"
             >
               Live demo <span aria-hidden>↗</span>
             </a>
@@ -133,7 +133,7 @@ export default function Projects() {
           className="mb-12 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-violet-300/60" />
+            <span className="w-8 h-px bg-sky-300/60" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Selected Work
             </span>

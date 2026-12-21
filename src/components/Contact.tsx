@@ -50,7 +50,7 @@ function SectionHeading({
         transition={{ duration: 0.7 }}
       >
         <div className="flex items-center gap-3 mb-4">
-          <span className="w-8 h-px bg-violet-300/60" />
+          <span className="w-8 h-px bg-sky-300/60" />
 
           <span className="text-xs uppercase tracking-[0.3em] text-white/55">
             {eyebrow}
