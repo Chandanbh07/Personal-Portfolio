@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 
 import Hero from "../components/Hero";
 import Header from "../components/Header";
@@ -15,7 +16,7 @@ export default function Index() {
   const [terminalOpen, setTerminalOpen] = useState(false);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Header onOpenTerminal={() => setTerminalOpen(true)} />
       <main className="bg-bg overflow-x-clip">
         <Hero onOpenTerminal={() => setTerminalOpen(true)} />
@@ -33,6 +34,6 @@ export default function Index() {
         open={terminalOpen}
         onClose={() => setTerminalOpen(false)}
       />
-    </>
+    </MotionConfig>
   );
 }

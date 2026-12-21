@@ -1,120 +1,47 @@
 import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
 import { education, experiences } from "../data";
 
 export default function Experience() {
   return (
-    <section id="experience" className="bg-bg py-14 md:py-20 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="mb-10 md:mb-14"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-white/40" />
-            <span className="text-xs uppercase tracking-[0.3em] text-muted">
-              Experience
-            </span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-medium tracking-tight text-text-primary mb-3">
-            Experience & <span className="font-display italic">education</span>
-          </h2>
-
-          <p className="text-sm md:text-base text-muted max-w-lg">
-            My research internship and academic background.
-          </p>
+    <section id="experience" className="editorial-section">
+      <div className="editorial-container">
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-12 md:mb-16">
+          <p className="editorial-label">Experience</p>
+          <h2 className="editorial-heading">Experience &amp; <em>education</em></h2>
         </motion.div>
 
-        <div className="relative">
-
-
-          <div className="space-y-10">
-            {experiences.map((experience, index) => (
-              <div key={experience.title} className="relative">
-
-
-                <motion.div
-                  initial={{ opacity: 0, y: 35 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.7,
-                    delay: index * 0.1,
-                  }}
-                  whileHover={{
-                    y: -4,
-                    transition: {
-                      duration: 0.2,
-                    },
-                  }}
-                  className="portfolio-card rounded-xl p-5 sm:p-6 md:p-8"
-                >
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-body font-medium text-text-primary">
-                        {experience.title}
-                      </h3>
-
-                      <p className="mt-1 font-medium text-[#d3d6db]">{experience.org}</p>
-                      <p className="mt-1 text-sm text-muted">{experience.location}</p>
-                    </div>
-
-                    <span className="self-start whitespace-nowrap rounded-full border border-stroke bg-stroke/40 px-3 py-1.5 text-xs text-text-primary">
-                      {experience.period}
-                    </span>
-                  </div>
-
-                  <p className="mb-6 text-sm md:text-base leading-relaxed text-muted">
-                    {experience.description}
-                  </p>
-
-                  <ul className="space-y-3 mb-6">
-                    {experience.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-3 text-sm md:text-base text-muted"
-                      >
-                        <span className="mt-2 h-1.5 w-1.5 rounded-full accent-gradient shrink-0" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-2">
-                    {experience.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-stroke bg-stroke/40 px-3 py-1.5 text-xs sm:text-sm text-text-primary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              </div>
-            ))}
+        {experiences.map((experience, index) => (
+          <motion.article key={experience.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: index * .08 }} className="editorial-rule py-9 md:py-12 grid md:grid-cols-[.8fr_1.4fr] gap-6 md:gap-12 lg:gap-20">
+            <div>
+              <p className="text-xs text-muted mb-4">{experience.period}</p>
+              <h3 className="font-display text-4xl leading-none text-text-primary">{experience.title}</h3>
+              <p className="text-text-primary mt-4">{experience.org}</p>
+              <p className="text-sm text-muted mt-1">{experience.location}</p>
+            </div>
+            <div>
+              <p className="text-sm md:text-base text-muted leading-relaxed">{experience.description}</p>
+              <ul className="mt-6 space-y-3">
+                {experience.points.map((point) => (
+                  <li key={point} className="flex items-start gap-3 text-sm md:text-base text-muted leading-relaxed">
+                    <span className="w-4 h-px bg-[#797980] shrink-0 mt-3" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs leading-relaxed text-muted mt-6">{experience.stack.join(" · ")}</p>
+            </div>
+          </motion.article>
+        ))}
+        <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6 }} className="editorial-rule py-9 md:py-12 grid md:grid-cols-[.8fr_1.4fr] gap-5 md:gap-12 lg:gap-20 border-b border-stroke">
+          <div>
+            <p className="text-xs text-muted mb-4">{education.period}</p>
+            <h3 className="font-display text-4xl leading-none text-text-primary">Education</h3>
           </div>
-        </div>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="portfolio-card mt-8 rounded-2xl p-5 sm:p-7 flex items-start gap-4 sm:gap-6"
-        >
-          <div className="section-icon shrink-0"><GraduationCap size={23} /></div>
-          <div className="min-w-0 flex-1">
-            <p className="mb-2 text-xs uppercase tracking-wider text-[#d3d6db]">Education</p>
-            <h3 className="text-xl font-medium text-text-primary">{education.degree}</h3>
-            <p className="mt-2 text-sm text-muted">{education.institution} · {education.location}</p>
-            <p className="mt-2 text-sm text-muted">{education.period}</p>
+          <div>
+            <p className="text-xl md:text-2xl font-medium text-text-primary">{education.degree}</p>
+            <p className="mt-3 text-muted">{education.institution} · {education.location}</p>
           </div>
-        </motion.div>
+        </motion.article>
       </div>
     </section>
   );

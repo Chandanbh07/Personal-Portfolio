@@ -1,86 +1,35 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { certifications, publication } from "../data";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 1, ease: [0.25, 0.1, 0.25, 1] as const },
-  },
-};
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="bg-bg py-14 md:py-20 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          className="mb-10 md:mb-14"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-white/40" />
-            <span className="text-xs text-muted uppercase tracking-[0.3em]">
-              Certifications
-            </span>
-          </div>
-          <h2 className="text-4xl md:text-5xl font-body font-medium tracking-tight text-text-primary mb-3">
-            Credentials & <span className="font-display italic">research</span>
-          </h2>
+    <section id="certifications" className="editorial-section">
+      <div className="editorial-container">
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-12 md:mb-16">
+          <p className="editorial-label">Certifications</p>
+          <h2 className="editorial-heading">Credentials &amp; <em>research</em></h2>
         </motion.div>
 
-        <div className="flex flex-col gap-4 mb-4">
-          {certifications.map((cert) => (
-            <motion.a
-              href={cert.href}
-              target="_blank"
-              rel="noreferrer"
-              key={cert.title}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-100px" }}
-              variants={fadeUp}
-              className="flex items-center gap-6 p-4 sm:p-5 rounded-xl portfolio-card"
-            >
-              <span className="w-11 h-11 rounded-full accent-gradient shrink-0 flex items-center justify-center text-bg text-sm font-medium">
-                {cert.issuer.charAt(0)}
-              </span>
-              <span className="text-base md:text-lg text-text-primary flex-1">
-                {cert.title}
-              </span>
-              <span className="hidden sm:block text-sm text-muted">
-                {cert.issuer}
-              </span>
-              <span className="text-sm text-muted pr-4" aria-hidden>
-                ↗
-              </span>
+        <div className="border-b border-stroke">
+          {certifications.map((cert, index) => (
+            <motion.a href={cert.href} target="_blank" rel="noreferrer" key={cert.title} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * .06 }} className="group editorial-rule flex justify-between items-center gap-4 py-6 md:py-8 transition-colors hover:text-[#a4b6ef]">
+              <div className="min-w-0">
+                <h3 className="font-display text-2xl sm:text-3xl text-text-primary">{cert.title}</h3>
+                <p className="text-sm text-muted mt-2">{cert.issuer}</p>
+              </div>
+              <ArrowUpRight size={21} className="shrink-0 text-muted group-hover:text-text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
             </motion.a>
           ))}
         </div>
 
-        <motion.a
-          href={publication.href}
-          target="_blank"
-          rel="noreferrer"
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          className="group block rounded-xl portfolio-card p-6 md:p-8"
-        >
-          <span className="text-xs text-muted uppercase tracking-[0.3em]">
-            Published Paper
-          </span>
-          <h3 className="text-xl md:text-2xl font-display italic text-text-primary mt-3 mb-3">
-            {publication.title}
-          </h3>
-          <p className="text-sm text-muted mb-4">{publication.venue}</p>
-          <span className="text-sm text-text-primary group-hover:opacity-70 transition-opacity">
-            Read paper ↗
-          </span>
+        <motion.a href={publication.href} target="_blank" rel="noreferrer" initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .7 }} className="group mt-12 editorial-rule grid md:grid-cols-[.55fr_1.45fr] gap-4 md:gap-12 py-8 border-b border-stroke">
+          <p className="text-xs tracking-[.14em] uppercase text-muted">Published paper</p>
+          <div>
+            <h3 className="font-display text-3xl md:text-4xl text-text-primary leading-tight">{publication.title}</h3>
+            <p className="text-sm text-muted mt-4 mb-5">{publication.venue}</p>
+            <span className="editorial-link">Read paper <ArrowUpRight size={16}/></span>
+          </div>
         </motion.a>
       </div>
     </section>

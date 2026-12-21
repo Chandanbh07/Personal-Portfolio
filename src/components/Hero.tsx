@@ -21,18 +21,15 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
         stagger: 0.1,
         ease: "power3.out",
       });
-      gsap.from(".hero-visual", {
-        scale: 1.025,
-        duration: 1.8,
-        ease: "power2.out",
-      });
     }, heroRef);
     return () => context.revert();
   }, []);
 
   return (
     <section ref={heroRef} id="home" className="hero-shell relative isolate overflow-hidden min-h-[100svh] flex items-center">
-      <div aria-hidden="true" className="hero-visual absolute inset-0 pointer-events-none" />
+      <div aria-hidden="true" className="hero-visual absolute inset-0 pointer-events-none">
+        <div className="hero-sculpture-image absolute inset-0" />
+      </div>
       <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-8 sm:pb-28">
         <div className="hero-copy max-w-[710px]">

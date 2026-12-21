@@ -1,93 +1,23 @@
 import { motion } from "framer-motion";
-import { Code2, Layout, Server, Database, Boxes, Wrench, type LucideIcon } from "lucide-react";
 import { skillGroups } from "../data";
-
-const skillIcons: Record<string, LucideIcon> = {
-  Languages: Code2,
-  Frontend: Layout,
-  Backend: Server,
-  Databases: Database,
-  Blockchain: Boxes,
-  Tools: Wrench,
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      delay: i * 0.06,
-      ease: [0.25, 0.1, 0.25, 1] as const,
-    },
-  }),
-};
 
 export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="bg-bg py-14 md:py-20 scroll-mt-24"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Heading */}
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          custom={0}
-          className="mb-12 md:mb-14"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-white/40" />
-            <span className="text-xs text-muted uppercase tracking-[0.3em]">
-              Skills
-            </span>
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-body font-medium tracking-tight text-text-primary">
-            Tools &{" "}
-            <span className="font-display italic">
-              technologies
-            </span>
-          </h2>
+    <section id="skills" className="editorial-section">
+      <div className="editorial-container">
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-12 md:mb-16">
+          <p className="editorial-label">Skills</p>
+          <h2 className="editorial-heading">Tools &amp; <em>technologies</em></h2>
         </motion.div>
-
-        {/* Skill Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-
-          {skillGroups.map((group, i) => {
-            const Icon = skillIcons[group.label];
-            return (
-              <motion.div
-                key={group.label}
-                custom={i}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, margin: "-80px" }}
-                variants={fadeUp}
-                className="skill-panel px-1 pb-4"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="section-icon"><Icon size={20} /></span>
-                  <h3 className="font-medium text-text-primary">{group.label}</h3>
-                </div>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {group.items.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-sm border border-stroke px-3 py-1.5 text-xs text-text-primary/90"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            );
-          })}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
+          {skillGroups.map((group, index) => (
+            <motion.div key={group.label} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * .06 }} className="editorial-rule pt-6">
+              <h3 className="font-display text-3xl md:text-4xl text-text-primary">{group.label}</h3>
+              <ul className="flex flex-wrap gap-x-4 gap-y-3 mt-5 pb-4 text-sm text-muted">
+                {group.items.map((skill) => <li key={skill} className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[#77777d]" />{skill}</li>)}
+              </ul>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

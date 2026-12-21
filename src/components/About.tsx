@@ -1,91 +1,29 @@
 import { motion } from "framer-motion";
 import { about } from "../data";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.25, 0.1, 0.25, 1] as const,
-    },
-  },
-};
-
 export default function About() {
+  const heading = about.heading.split(" ");
+  const lastWord = heading.pop();
   return (
-    <section id="about" className="bg-bg py-14 md:py-20 scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={fadeUp}
-          className="grid md:grid-cols-12 gap-10 lg:gap-16 items-start"
-        >
-          {/* Left Content */}
-          <div className="md:col-span-7">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-white/40" />
-              <span className="text-xs uppercase tracking-[0.3em] text-muted">
-                {about.eyebrow}
-              </span>
-            </div>
-
-            <h2 className="text-4xl md:text-5xl font-body font-medium tracking-tight text-text-primary mb-8">
-              {about.heading.split(" ").map((word, i, arr) =>
-                i === arr.length - 1 ? (
-                  <span key={i} className="font-display italic">
-                    {word}
-                  </span>
-                ) : (
-                  `${word} `
-                )
-              )}
+    <section id="about" className="editorial-section">
+      <div className="editorial-container">
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="grid lg:grid-cols-[1.1fr_.9fr] gap-12 lg:gap-24 items-start">
+          <div>
+            <p className="editorial-label">{about.eyebrow}</p>
+            <h2 className="editorial-heading">
+              {heading.join(" ")} <em>{lastWord}</em>
             </h2>
-
-            <div className="space-y-5">
-              {about.paragraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="text-sm md:text-base text-muted leading-relaxed"
-                >
-                  {paragraph}
-                </p>
+            <div className="mt-8 space-y-5 max-w-2xl">
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="text-sm md:text-base text-muted leading-relaxed">{paragraph}</p>
               ))}
             </div>
           </div>
-
-          {/* Stats */}
-          <div className="md:col-span-5 grid grid-cols-2 gap-4 md:gap-5">
+          <div className="grid grid-cols-2 gap-x-7 gap-y-8 lg:mt-10">
             {about.stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{
-                  y: -2,
-                  scale: 1,
-                  transition: {
-                    duration: 0.25,
-                    ease: "easeOut",
-                  },
-                }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.08,
-                }}
-                className="border-t border-stroke pt-5 pr-5"
-              >
-                <span className="block text-3xl md:text-4xl font-display italic text-[#d3d6db]">
-                  {stat.value}
-                </span>
-
-                <span className="block mt-2 text-xs text-muted">
-                  {stat.label}
-                </span>
+              <motion.div key={stat.label} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: index * .07 }} className="editorial-rule pt-6">
+                <span className="block font-display text-5xl md:text-7xl leading-none text-text-primary">{stat.value}</span>
+                <span className="block text-xs sm:text-sm text-muted mt-3">{stat.label}</span>
               </motion.div>
             ))}
           </div>

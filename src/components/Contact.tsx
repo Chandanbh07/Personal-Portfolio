@@ -42,22 +42,15 @@ function SectionHeading({
   subtitle: string;
 }) {
   return (
-    <div className="mb-16 max-w-2xl">
+    <div className="mb-12 md:mb-16 max-w-2xl">
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.7 }}
       >
-        <div className="flex items-center gap-3 mb-4">
-          <span className="w-8 h-px bg-white/40" />
-
-          <span className="text-xs uppercase tracking-[0.3em] text-white/55">
-            {eyebrow}
-          </span>
-        </div>
-
-        <h2 className="text-4xl md:text-5xl font-body font-medium tracking-tight text-white mb-4">
+        <p className="editorial-label">{eyebrow}</p>
+        <h2 className="editorial-heading mb-5">
           {title.split(" ").map((word, i, arr) =>
             i === arr.length - 1 ? (
               <span key={i} className="font-display italic">
@@ -70,7 +63,7 @@ function SectionHeading({
           )}
         </h2>
 
-        <p className="text-base md:text-lg text-white/60 leading-relaxed max-w-xl">
+        <p className="text-sm md:text-base text-muted leading-relaxed max-w-xl">
           {subtitle}
         </p>
       </motion.div>
@@ -141,9 +134,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative bg-bg py-14 md:py-20 scroll-mt-24"
+      className="editorial-section"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="editorial-container">
 
         <SectionHeading
           eyebrow="Contact"
@@ -159,18 +152,14 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="space-y-8"
+            className="border-b border-stroke"
           >
             {contactInfo.map(({ icon: Icon, label, value, href }) => (
               <motion.div
                 key={label}
-                whileHover={{
-                  x: 8,
-                  transition: { duration: 0.2 },
-                }}
-                className="flex items-center gap-5"
+                className="editorial-rule py-6 flex items-center gap-5"
               >
-                <div className="w-12 h-12 rounded-full border border-stroke bg-surface flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 flex items-center justify-center shrink-0 text-muted">
                   <Icon size={18} className="text-text-primary" />
                 </div>
 
@@ -195,7 +184,7 @@ export default function Contact() {
               </motion.div>
             ))}
 
-            <div className="flex items-center gap-4 pt-3">
+            <div className="editorial-rule flex items-center gap-6 py-6">
               {socials.map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -203,9 +192,9 @@ export default function Contact() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="w-11 h-11 rounded-full border border-stroke bg-surface flex items-center justify-center text-muted transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:text-text-primary hover:shadow-xl"
+                  className="editorial-link text-muted"
                 >
-                  <Icon width={18} height={18} />
+                  <Icon width={16} height={16} /> {label}
                 </a>
               ))}
             </div>
@@ -215,60 +204,49 @@ export default function Contact() {
             onSubmit={handleSubmit}
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            whileHover={{
-              y: -6,
-              transition: {
-                duration: 0.25,
-                ease: "easeOut",
-              },
-            }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="flex flex-col gap-5 rounded-xl portfolio-card p-5 md:p-8"
+            className="editorial-rule pt-6 flex flex-col gap-7"
           >
             <div className="grid md:grid-cols-2 gap-5">
               <input
                 type="text"
                 name="name"
                 placeholder="Your name"
+                aria-label="Your name"
                 value={form.name}
                 onChange={handleChange}
                 required
-                className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none transition-all duration-300 hover:border-white/20 focus:border-white/40"
+                className="contact-input"
               />
 
               <input
                 type="email"
                 name="email"
                 placeholder="Your email"
+                aria-label="Your email"
                 value={form.email}
                 onChange={handleChange}
                 required
-                className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none transition-all duration-300 hover:border-white/20 focus:border-white/40"
+                className="contact-input"
               />
             </div>
 
             <textarea
               name="message"
               placeholder="Tell me about your project..."
+              aria-label="Your message"
               rows={6}
               value={form.message}
               onChange={handleChange}
               required
-              className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none resize-none transition-all duration-300 hover:border-white/20 focus:border-white/40"
+              className="contact-input resize-y"
             />
 
             <motion.button
-              whileHover={{
-                scale: 1.03,
-                y: -2,
-              }}
-              whileTap={{
-                scale: 0.97,
-              }}
               type="submit"
               disabled={status === "sending"}
-              className="mt-2 flex items-center justify-center gap-2 rounded-xl accent-gradient px-6 py-3 font-medium text-bg transition-all duration-300 disabled:opacity-50"
+              className="hero-primary mt-2 self-start inline-flex items-center gap-3 rounded-md px-6 py-3.5 font-medium transition-colors disabled:opacity-50"
             >
               {status === "sending" ? (
                 "Sending..."
