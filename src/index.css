@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --bg: 170 25% 4%;
-  --surface: 168 18% 8%;
+  --bg: 240 5% 5%;
+  --surface: 240 4% 8%;
   --text: 210 20% 96%;
-  --muted: 164 8% 73%;
-  --stroke: 166 19% 17%;
+  --muted: 240 4% 69%;
+  --stroke: 240 4% 19%;
   --accent: 0 0% 96%;
 }
 
@@ -26,18 +26,18 @@ body {
 
 @layer utilities {
   .accent-gradient {
-    background-image: linear-gradient(90deg, #9be5d0 0%, #3eaa91 100%);
+    background-image: linear-gradient(90deg, #d3d6db 0%, #9ba9cf 100%);
   }
 
   .accent-gradient-text {
-    background-image: linear-gradient(90deg, #9be5d0 0%, #3eaa91 100%);
+    background-image: linear-gradient(90deg, #d3d6db 0%, #9ba9cf 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .animate-gradient-border {
-    background-image: linear-gradient(90deg, #9be5d0, #3eaa91, #9be5d0);
+    background-image: linear-gradient(90deg, #d3d6db, #9ba9cf, #d3d6db);
     background-size: 200% 200%;
     animation: gradient-shift 6s ease infinite;
   }
@@ -67,83 +67,97 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #9be5d0;
+  outline: 2px solid #d3d6db;
   outline-offset: 2px;
 }
 
-/* Deep black-green lighting and a low, abstract circuit horizon. */
+/* Editorial layout: fine rules, near-black surfaces and monochrome imagery. */
+.site-header {
+  background: rgba(10, 10, 11, .84);
+  backdrop-filter: blur(16px);
+}
 .hero-shell {
-  background: #040706;
+  background: #0a0a0b;
 }
-.hero-circuit-bg {
-  background:
-    radial-gradient(ellipse at 50% 22%, #1b44352f, transparent 37%),
-    radial-gradient(ellipse at 50% 78%, #0e3e3236, transparent 42%),
-    #040706;
+.hero-visual {
+  background-image:
+    linear-gradient(90deg, #0a0a0b 0%, #0a0a0b40 40%, transparent 66%),
+    linear-gradient(180deg, transparent 75%, #0a0a0b 100%),
+    url('/hero-sculpture.webp');
+  background-position: center, center, center right;
+  background-size: cover, cover, cover;
+  background-repeat: no-repeat;
 }
-.hero-circuit-art {
-  overflow: hidden;
-}
-.hero-horizon {
-  position: absolute;
-  width: max(1600px, 155%);
-  height: 75%;
-  left: 50%;
-  top: 66%;
-  transform: translateX(-50%) rotate(-4deg);
-  border-radius: 50%;
-  border-top: 1px solid #84f1c563;
-  box-shadow: 0 -7px 20px #3fd7a42a, 0 -40px 100px #1e7a5f24;
-  background: radial-gradient(ellipse at 50% 0%, #164a3b46 0%, transparent 48%);
-  opacity: .65;
+.hero-grid {
+  opacity: .20;
+  background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), #b9b9c22e calc(25% - 1px), #b9b9c22e 25%);
+  mask-image: linear-gradient(90deg, #000, transparent 90%);
 }
 .hero-primary {
-  color: #06130e;
-  border: 1px solid #b5f2dc;
-  background: linear-gradient(135deg, #bcf6e3, #75d8b7);
-  box-shadow: 0 4px 25px #4de6aa27;
+  color: #0a0a0b;
+  border: 1px solid #eeeff1;
+  background: #eeeff1;
 }
 .hero-primary:hover {
-  background: #c8ffe9;
-  box-shadow: 0 4px 30px #4de6aa42;
+  background: #cad4eb;
+  border-color: #cad4eb;
 }
 .footer-art {
-  background: radial-gradient(ellipse at center bottom, #23665150, transparent 72%);
+  background: radial-gradient(ellipse at center bottom, #b0b6c514, transparent 72%);
 }
-/* Shared section rhythm and a restrained cool accent. */
 main > section:not(#home) {
-  border-top: 1px solid hsl(var(--stroke) / .65);
+  border-top: 1px solid hsl(var(--stroke) / .68);
 }
 main > section:nth-of-type(odd):not(#home) {
-  background: #0a110f;
+  background: #0d0d0f;
 }
 main > section:not(#home) h2 .font-display {
-  color: #a7e5d1;
+  color: #d1d2d6;
 }
 main > section:not(#home) .tracking-\[0\.3em\] {
-  color: #a7e5d1;
+  color: #a9a9ad;
 }
 .portfolio-card {
-  background: linear-gradient(145deg, #10211c 0%, hsl(var(--surface)) 44%, #0b1512 100%);
+  background: hsl(var(--surface));
   border: 1px solid hsl(var(--stroke));
   transition: border-color .2s ease, background-color .2s ease;
 }
 .portfolio-card:hover {
-  border-color: #3e7568;
-  background-color: #12201d;
+  border-color: #65656c;
+  background: #111114;
 }
 .section-icon {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  border: 1px solid #284a41;
-  background: #132a25;
-  color: #a9ebd6;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid #34343a;
+  background: #161618;
+  color: #d3d4da;
 }
-
+.skill-panel {
+  border-top: 1px solid hsl(var(--stroke));
+  padding-top: 22px;
+}
+@media (max-width: 1023px) {
+  .hero-visual {
+    background-position: center, center, 60% center;
+  }
+}
 @media (max-width: 639px) {
-  .hero-circuit-art img { width: 650px; max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
-  .hero-horizon { width: 900px; top: 70%; }
+  .hero-shell {
+    min-height: 100svh;
+    align-items: flex-start;
+    padding-bottom: 34vh;
+  }
+  .hero-visual {
+    inset: auto 0 0;
+    height: 40vh;
+    background-image: linear-gradient(180deg, #0a0a0b 0%, transparent 28%, transparent 80%, #0a0a0b 100%), url('/hero-sculpture.webp');
+    background-position: center, right center;
+    background-size: cover, auto 100%;
+  }
+  .hero-grid { opacity: .10; }
+  .hero-copy { padding-bottom: 0; }
 }

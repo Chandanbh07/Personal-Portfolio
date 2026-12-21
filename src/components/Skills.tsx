@@ -42,7 +42,7 @@ export default function Skills() {
           className="mb-12 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-emerald-300/60" />
+            <span className="w-8 h-px bg-white/40" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Skills
             </span>
@@ -69,7 +69,7 @@ export default function Skills() {
                 whileInView="show"
                 viewport={{ once: true, margin: "-80px" }}
                 variants={fadeUp}
-                className="portfolio-card rounded-2xl p-6"
+                className="skill-panel px-1 pb-4"
               >
                 <div className="flex items-center gap-3">
                   <span className="section-icon"><Icon size={20} /></span>
@@ -79,7 +79,7 @@ export default function Skills() {
                   {group.items.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-md border border-stroke bg-stroke/40 px-3 py-1.5 text-xs text-text-primary/90"
+                      className="rounded-sm border border-stroke px-3 py-1.5 text-xs text-text-primary/90"
                     >
                       {skill}
                     </span>

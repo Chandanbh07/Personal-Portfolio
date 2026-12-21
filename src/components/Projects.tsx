@@ -29,9 +29,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       initial="hidden"
       whileInView="show"
       whileHover={{
-        y: -8,
-        scale: 1.015,
-        boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
+        y: -3,
+        scale: 1,
+        boxShadow: "0 12px 30px rgba(0,0,0,0.20)",
         transition: {
           duration: 0.25,
           ease: "easeOut",
@@ -39,16 +39,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       }}
       viewport={{ once: true }}
       variants={fadeUp}
-      className="portfolio-card rounded-2xl overflow-hidden h-full flex flex-col"
+      className="portfolio-card rounded-xl overflow-hidden h-full flex flex-col"
     >
       {/* Screenshot */}
       {project.image && (
-        <div className="relative aspect-video overflow-hidden rounded-xl border border-stroke group bg-bg m-3 md:m-4 mb-0 md:mb-0">
+        <div className="relative aspect-video overflow-hidden border-b border-stroke group bg-bg">
           <img
             src={project.image}
             alt={project.title}
             loading="lazy"
-            className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-[1.025]"
           />
 
         </div>
@@ -93,7 +93,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.liveDemo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-emerald-200 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-[#cad4eb] transition-colors"
             >
               Live demo <span aria-hidden>↗</span>
             </a>
@@ -133,7 +133,7 @@ export default function Projects() {
           className="mb-12 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-emerald-300/60" />
+            <span className="w-8 h-px bg-white/40" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Selected Work
             </span>

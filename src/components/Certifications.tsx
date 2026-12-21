@@ -22,7 +22,7 @@ export default function Certifications() {
           className="mb-10 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-emerald-300/60" />
+            <span className="w-8 h-px bg-white/40" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Certifications
             </span>
@@ -43,7 +43,7 @@ export default function Certifications() {
               whileInView="show"
               viewport={{ once: true, margin: "-100px" }}
               variants={fadeUp}
-              className="flex items-center gap-6 p-4 sm:p-5 rounded-2xl portfolio-card"
+              className="flex items-center gap-6 p-4 sm:p-5 rounded-xl portfolio-card"
             >
               <span className="w-11 h-11 rounded-full accent-gradient shrink-0 flex items-center justify-center text-bg text-sm font-medium">
                 {cert.issuer.charAt(0)}
@@ -69,7 +69,7 @@ export default function Certifications() {
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
           variants={fadeUp}
-          className="group block rounded-2xl portfolio-card p-6 md:p-8"
+          className="group block rounded-xl portfolio-card p-6 md:p-8"
         >
           <span className="text-xs text-muted uppercase tracking-[0.3em]">
             Published Paper

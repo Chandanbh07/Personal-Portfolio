@@ -50,7 +50,7 @@ function SectionHeading({
         transition={{ duration: 0.7 }}
       >
         <div className="flex items-center gap-3 mb-4">
-          <span className="w-8 h-px bg-emerald-300/60" />
+          <span className="w-8 h-px bg-white/40" />
 
           <span className="text-xs uppercase tracking-[0.3em] text-white/55">
             {eyebrow}
@@ -224,7 +224,7 @@ export default function Contact() {
             }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="flex flex-col gap-5 rounded-2xl portfolio-card p-5 md:p-8"
+            className="flex flex-col gap-5 rounded-xl portfolio-card p-5 md:p-8"
           >
             <div className="grid md:grid-cols-2 gap-5">
               <input

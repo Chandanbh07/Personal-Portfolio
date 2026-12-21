@@ -15,7 +15,7 @@ export default function Experience() {
           className="mb-10 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-emerald-300/60" />
+            <span className="w-8 h-px bg-white/40" />
             <span className="text-xs uppercase tracking-[0.3em] text-muted">
               Experience
             </span>
@@ -30,15 +30,13 @@ export default function Experience() {
           </p>
         </motion.div>
 
-        <div className="relative pl-8 sm:pl-10 md:pl-12">
-          {/* Timeline */}
-          <span className="absolute left-[14px] sm:left-[18px] md:left-[22px] top-0 bottom-0 w-px bg-stroke" />
+        <div className="relative">
+
 
           <div className="space-y-10">
             {experiences.map((experience, index) => (
               <div key={experience.title} className="relative">
-                {/* Timeline Dot */}
-                <span className="absolute -left-[30px] sm:-left-[34px] md:-left-[38px] top-5 w-3 h-3 rounded-full accent-gradient ring-4 ring-bg" />
+
 
                 <motion.div
                   initial={{ opacity: 0, y: 35 }}
@@ -54,7 +52,7 @@ export default function Experience() {
                       duration: 0.2,
                     },
                   }}
-                  className="portfolio-card rounded-2xl p-5 sm:p-6 md:p-8"
+                  className="portfolio-card rounded-xl p-5 sm:p-6 md:p-8"
                 >
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
                     <div>
@@ -62,7 +60,7 @@ export default function Experience() {
                         {experience.title}
                       </h3>
 
-                      <p className="mt-1 font-medium text-emerald-200">{experience.org}</p>
+                      <p className="mt-1 font-medium text-[#d3d6db]">{experience.org}</p>
                       <p className="mt-1 text-sm text-muted">{experience.location}</p>
                     </div>
 
@@ -111,7 +109,7 @@ export default function Experience() {
         >
           <div className="section-icon shrink-0"><GraduationCap size={23} /></div>
           <div className="min-w-0 flex-1">
-            <p className="mb-2 text-xs uppercase tracking-wider text-emerald-200">Education</p>
+            <p className="mb-2 text-xs uppercase tracking-wider text-[#d3d6db]">Education</p>
             <h3 className="text-xl font-medium text-text-primary">{education.degree}</h3>
             <p className="mt-2 text-sm text-muted">{education.institution} · {education.location}</p>
             <p className="mt-2 text-sm text-muted">{education.period}</p>

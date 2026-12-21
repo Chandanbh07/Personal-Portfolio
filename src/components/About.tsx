@@ -27,7 +27,7 @@ export default function About() {
           {/* Left Content */}
           <div className="md:col-span-7">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-emerald-300/60" />
+              <span className="w-8 h-px bg-white/40" />
               <span className="text-xs uppercase tracking-[0.3em] text-muted">
                 {about.eyebrow}
               </span>
@@ -65,8 +65,8 @@ export default function About() {
                 initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{
-                  y: -8,
-                  scale: 1.03,
+                  y: -2,
+                  scale: 1,
                   transition: {
                     duration: 0.25,
                     ease: "easeOut",
@@ -77,9 +77,9 @@ export default function About() {
                   duration: 0.6,
                   delay: index * 0.08,
                 }}
-                className="portfolio-card rounded-2xl p-5 sm:p-6"
+                className="border-t border-stroke pt-5 pr-5"
               >
-                <span className="block text-3xl md:text-4xl font-display italic text-emerald-200">
+                <span className="block text-3xl md:text-4xl font-display italic text-[#d3d6db]">
                   {stat.value}
                 </span>
 
