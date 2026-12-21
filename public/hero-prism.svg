@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 228" fill="none">
+  <title>Illuminated developer prism</title>
+  <defs>
+    <radialGradient id="aura">
+      <stop stop-color="#9a6aff" stop-opacity=".44"/>
+      <stop offset=".38" stop-color="#6a45de" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#3b1a93" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ground">
+      <stop stop-color="#caadff" stop-opacity=".82"/>
+      <stop offset=".35" stop-color="#8a4ef6" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#6d3be5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="top" x1="160" y1="43" x2="280" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d2baff" stop-opacity=".9"/>
+      <stop offset=".47" stop-color="#8661dd" stop-opacity=".60"/>
+      <stop offset="1" stop-color="#39257b" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="left" x1="155" y1="80" x2="220" y2="183" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6e4ed0" stop-opacity=".9"/>
+      <stop offset=".5" stop-color="#2a1a5a"/>
+      <stop offset="1" stop-color="#c4a4ff" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="right" x1="220" y1="85" x2="284" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3c2b85"/>
+      <stop offset=".5" stop-color="#18152d"/>
+      <stop offset="1" stop-color="#7961f8" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="25" y1="145" x2="410" y2="90" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c50f4" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#9d7ef2" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#d6c3ff" stop-opacity=".84"/>
+      <stop offset=".78" stop-color="#8d75fd" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#7c50f4" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="light"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <style>
+      .prism { animation: float 5s ease-in-out infinite alternate; }
+      .spark { animation: glimmer 3.5s ease-in-out infinite alternate; }
+      @keyframes float { from { transform: translateY(1px) } to { transform: translateY(-9px) } }
+      @keyframes glimmer { from { opacity: .45 } to { opacity: 1 } }
+      @media (prefers-reduced-motion: reduce) { .prism, .spark { animation: none; } }
+    </style>
+  </defs>
+  <ellipse cx="220" cy="113" rx="180" ry="111" fill="url(#aura)"/>
+  <ellipse cx="220" cy="173" rx="84" ry="17" fill="url(#ground)" filter="url(#blur)"/>
+  <ellipse cx="220" cy="116" rx="188" ry="53" transform="rotate(-13 220 116)" stroke="url(#orbit)" stroke-width=".85"/>
+  <ellipse cx="220" cy="116" rx="171" ry="58" transform="rotate(18 220 116)" stroke="#8f70d8" stroke-opacity=".18" stroke-dasharray="2 7"/>
+  <g class="spark" fill="#e4d8ff">
+    <circle cx="55" cy="153" r="2.5" filter="url(#light)"/><circle cx="55" cy="153" r="1.8"/>
+    <circle cx="375" cy="72" r="3" filter="url(#light)"/><circle cx="375" cy="72" r="1.7"/>
+    <circle cx="101" cy="69" r="1.1" opacity=".65"/>
+    <circle cx="341" cy="164" r="1.5" opacity=".8"/>
+  </g>
+  <g class="prism">
+    <path d="M220 39L283 72V140L220 176L157 140V72L220 39Z" fill="#8e61f2" opacity=".2" filter="url(#blur)"/>
+    <path d="M220 39L283 72L220 107L157 72L220 39Z" fill="url(#top)" stroke="#c7afff" stroke-opacity=".8"/>
+    <path d="M157 72L220 107V176L157 140V72Z" fill="url(#left)" stroke="#b394ff" stroke-opacity=".6"/>
+    <path d="M220 107L283 72V140L220 176V107Z" fill="url(#right)" stroke="#9579fa" stroke-opacity=".7"/>
+    <path d="M157 72L220 107L283 72M220 107V176" stroke="#ede2ff" stroke-width="1.35" stroke-opacity=".85"/>
+    <path d="M157 140L220 176L283 140" stroke="#ddc7ff" stroke-width="2.1" filter="url(#light)"/>
+    <path d="M157 140L220 176L283 140" stroke="#e4d2ff" stroke-width="1.2"/>
+    <g transform="matrix(.87 .48 0 1 169 88)" stroke="#f5efff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 13L5 21L14 29M43 13L52 21L43 29M34 9L23 33"/>
+    </g>
+    <path d="M230 126L271 103M230 135L257 120" stroke="#b8a1ff" stroke-opacity=".32" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -72,7 +72,7 @@ Vite generates the production site in `dist/`, ready for deployment on Vercel.
 | `src/data.ts` | Profile, skills, experience, education, project links, certifications and publication |
 | `src/components/Hero.tsx` | Hero layout and terminal launch |
 | `src/components/Header.tsx` | Fixed global navigation |
-| `public/hero-waves.svg` | Animated contour artwork for the hero |
+| `public/hero-prism.svg` | Animated developer prism artwork for the hero |
 | `public/hero-galaxy.svg` | Animated galaxy artwork for the footer |
 | `public/resume.pdf` | Downloadable résumé |
 | `public/tracepad.png`, `public/polycast.png` | Featured project screenshots |

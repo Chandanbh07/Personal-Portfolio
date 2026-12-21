@@ -12,8 +12,8 @@ const NAV_LINKS = [
 export default function Header({ onOpenTerminal }: { onOpenTerminal: () => void }) {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-4 md:pt-6 pointer-events-none">
-      <div className="pointer-events-auto max-w-full flex items-center gap-0 min-[360px]:gap-0.5 sm:gap-2 rounded-full border border-white/15 bg-surface p-1.5 sm:p-2 shadow-xl shadow-black/40">
-        <a href="#home" aria-label="Home" className="grid h-8 w-8 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-full border border-sky-300/40 font-display italic text-sky-200">
+      <div className="pointer-events-auto max-w-full flex items-center gap-0 min-[360px]:gap-0.5 sm:gap-2 rounded-full border border-violet-300/20 bg-surface/90 backdrop-blur-lg p-1.5 sm:p-2 shadow-xl shadow-black/40">
+        <a href="#home" aria-label="Home" className="grid h-8 w-8 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-full border border-violet-300/40 font-display italic text-violet-200">
           {profile.initials}
         </a>
         {NAV_LINKS.map((link) => (
@@ -21,7 +21,7 @@ export default function Header({ onOpenTerminal }: { onOpenTerminal: () => void 
             {link.label}
           </a>
         ))}
-        <button type="button" onClick={onOpenTerminal} className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 sm:px-4 py-2 text-xs sm:text-sm text-white hover:bg-sky-300/20 transition-colors" aria-label="Open interactive terminal">
+        <button type="button" onClick={onOpenTerminal} className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 sm:px-4 py-2 text-xs sm:text-sm text-white hover:bg-violet-300/20 transition-colors" aria-label="Open interactive terminal">
           <Terminal size={15} /> <span className="hidden sm:inline">Terminal</span>
         </button>
       </div>
