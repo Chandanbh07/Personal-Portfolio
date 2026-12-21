@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#477eae" stop-opacity=".32"/>
+      <stop offset=".58" stop-color="#173c5c" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#101820" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wire" x1="120" y1="100" x2="650" y2="670" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b8d9f4"/>
+      <stop offset=".5" stop-color="#5687b7"/>
+      <stop offset="1" stop-color="#24344b" stop-opacity=".6"/>
+    </linearGradient>
+    <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M38 0H0V38" stroke="#7eabc8" stroke-opacity=".12"/>
+    </pattern>
+    <mask id="fade">
+      <circle cx="380" cy="380" r="370" fill="url(#maskGradient)"/>
+    </mask>
+    <radialGradient id="maskGradient"><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+  </defs>
+  <circle cx="380" cy="380" r="380" fill="url(#halo)"/>
+  <rect x="30" y="30" width="700" height="700" fill="url(#grid)" mask="url(#fade)"/>
+  <g stroke="url(#wire)" stroke-width="1.1">
+    <circle cx="380" cy="380" r="246" opacity=".35" stroke-dasharray="3 9"/>
+    <circle cx="380" cy="380" r="212" opacity=".65"/>
+    <circle cx="380" cy="380" r="186" opacity=".8"/>
+    <ellipse cx="380" cy="380" rx="186" ry="54" transform="rotate(-32 380 380)"/>
+    <ellipse cx="380" cy="380" rx="186" ry="104" transform="rotate(-32 380 380)" opacity=".7"/>
+    <ellipse cx="380" cy="380" rx="186" ry="149" transform="rotate(-32 380 380)" opacity=".6"/>
+    <ellipse cx="380" cy="380" rx="65" ry="186" transform="rotate(-32 380 380)"/>
+    <ellipse cx="380" cy="380" rx="120" ry="186" transform="rotate(-32 380 380)" opacity=".7"/>
+    <ellipse cx="380" cy="380" rx="166" ry="186" transform="rotate(-32 380 380)" opacity=".6"/>
+    <ellipse cx="380" cy="380" rx="290" ry="92" transform="rotate(-32 380 380)" stroke-width="1.6"/>
+    <ellipse cx="380" cy="380" rx="283" ry="115" transform="rotate(35 380 380)" opacity=".5"/>
+    <path d="M380 87v27m0 532v27M87 380h27m532 0h27" opacity=".5"/>
+  </g>
+  <g fill="#b8d9f4">
+    <circle cx="141" cy="532" r="5"/><circle cx="613" cy="227" r="4"/><circle cx="503" cy="532" r="3"/><circle cx="264" cy="240" r="3"/><circle cx="380" cy="134" r="3"/>
+  </g>
+  <g stroke="#9ac7ec" stroke-opacity=".55">
+    <path d="M613 227l44-42h40M141 532l-40 40H53"/>
+    <circle cx="613" cy="227" r="10"/><circle cx="141" cy="532" r="10"/>
+  </g>
+</svg>

@@ -6,8 +6,8 @@
   --bg: 0 0% 4%;
   --surface: 0 0% 8%;
   --text: 0 0% 96%;
-  --muted: 0 0% 53%;
-  --stroke: 0 0% 12%;
+  --muted: 210 9% 68%;
+  --stroke: 215 12% 19%;
   --accent: 0 0% 96%;
 }
 
@@ -69,4 +69,23 @@ body {
 :focus-visible {
   outline: 2px solid #89aacc;
   outline-offset: 2px;
+}
+
+/* Local artwork remains available even when third-party media is unavailable. */
+.hero-shell {
+  background: radial-gradient(ellipse at 78% 45%, #13263a 0%, #0b1320 30%, #0a0c10 67%, hsl(var(--bg)) 100%);
+}
+.hero-orbit {
+  filter: drop-shadow(0 0 35px rgba(93, 153, 206, 0.17));
+  animation: orbit-float 8s ease-in-out infinite;
+}
+@keyframes orbit-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.footer-art {
+  background: linear-gradient(90deg, #080a0f 10%, rgba(8, 10, 15, .8) 60%, rgba(8, 10, 15, .65)), url('/hero-orbit.svg') right center / auto 170% no-repeat;
+}
+@media (max-width: 1023px) {
+  .hero-orbit { max-height: 310px; }
 }

@@ -1,53 +1,81 @@
-# Chandanagouda Hiregoudra — Portfolio
+# Chandanagouda Hiregoudra
 
-Dark, cinematic single-page portfolio with a full form-based contact section
-plus the original cinematic sign-off footer, and a second page: a fully
-interactive terminal that answers commands about the résumé.
+Full Stack Developer based in Bangalore, India. I build responsive web applications, developer tools, blockchain products and machine learning projects.
 
-Built with React + Vite + TypeScript + Tailwind CSS + GSAP + Framer Motion + hls.js + React Router + lucide-react.
+[**View live portfolio**](https://personal-portfolio-two-nu-62.vercel.app/) · [Download résumé](https://personal-portfolio-two-nu-62.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/chandanagouda-hiregoudra-130a9a2b3/)
 
-## Pages
+## Featured projects
 
-- `/` — Hero, About, Skills, Experience, Work (Projects), Certifications &
-  Publication, Contact (form), and a closing cinematic Footer (video
-  background, marquee, "Got a project in mind?" CTA, quick links,
-  availability status). No education section, per request.
-- `/terminal` — an interactive terminal. Type `help` to see commands
-  (`whoami`, `about`, `skills`, `experience`, `projects`, `certifications`,
-  `contact`, `resume`, `clear`). Reachable via the "Terminal" button in the
-  main nav.
+| Project | Overview | Links |
+| --- | --- | --- |
+| **Tracepad** | Browser-based code editor with multi-language execution, integrated console, clickable errors, autosave and shareable snapshots. | [Live demo](https://tracepad-five.vercel.app/) · [Source](https://github.com/Chandanbh07/Tracepad) |
+| **PolyCast** | Prediction market platform with YES/NO trading, real-time market updates, authentication and blockchain integration. | [Live demo](https://poly-cast-frontend.vercel.app/demo) · [Source](https://github.com/Chandanbh07/PolyCast) |
+| **Learning Management System** | MERN learning platform with role-based access, course management and progress tracking. | [Source](https://github.com/Chandanbh07/LMS) |
+| **Sentiment Analysis of Indian Political Tweets** | Research comparing LSTM and RNN models using TF-IDF and Word2Vec embeddings. | [Source](https://github.com/Chandanbh07/Sentiment-Analysis-of-Indian-IPT-main) |
+| **Cine Stream** | Cross-platform React Native movie streaming application. | [Source](https://github.com/Chandanbh07/Cinestream) |
 
-## Nav
+<table>
+  <tr>
+    <td width="50%"><a href="https://tracepad-five.vercel.app/"><img src="public/tracepad.png" alt="Tracepad code editor" width="100%"/></a></td>
+    <td width="50%"><a href="https://poly-cast-frontend.vercel.app/demo"><img src="public/polycast.png" alt="PolyCast prediction markets demo" width="100%"/></a></td>
+  </tr>
+</table>
 
-The floating pill nav links to About, Skills, Experience, Work, and Contact
-(Certifications is intentionally left out of the nav, but the section is
-still on the page, right after Work). On small screens the links collapse
-into a hamburger menu next to the Terminal button.
+## Portfolio features
 
-## Setup
+- Responsive dark design with locally hosted SVG hero artwork and GSAP animations.
+- Featured project screenshots, live demos and source repositories.
+- About, technical skills, professional experience, certifications and research publication.
+- Interactive terminal available from the main navigation and hero. Type `help` to discover commands including `projects`, `skills`, `experience` and `resume`.
+- Downloadable résumé and EmailJS-powered contact form.
+
+## Technology
+
+React · TypeScript · Vite · Tailwind CSS · GSAP · Framer Motion · Lucide React · EmailJS
+
+## Run locally
+
+Install Node.js and npm, then run:
 
 ```bash
-npm install
+git clone https://github.com/Chandanbh07/Personal-Portfolio.git
+cd Personal-Portfolio
+npm ci
 npm run dev
 ```
 
-Then open the printed local URL (usually http://localhost:5173).
+Open the URL printed by Vite (usually http://localhost:5173).
 
-## Build
+### Contact form
+
+Create a local `.env.local` file and configure your EmailJS service, template and public key.
+
+```dotenv
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
+```
+
+### Production build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Content & customization
+Vite generates the production site in `dist/`, ready for deployment on Vercel.
 
-- All résumé content lives in `src/data.ts`.
-- `public/resume.pdf` is wired to the "Download Resume" button in the hero.
-- `src/components/Contact.tsx` — the form + info-card contact section. The
-  form is a front-end mock (simulated send); wire it up to a real endpoint
-  like Formspree or EmailJS when ready.
-- `src/components/Footer.tsx` — the cinematic sign-off section (video,
-  marquee, email CTA, quick links, availability badge).
-- `src/components/Projects.tsx` — placeholder screenshot blocks; swap for
-  real `<img>`s or add `liveDemo` URLs in `src/data.ts` once ready.
+## Customize
+
+| File | Purpose |
+| --- | --- |
+| `src/data.ts` | Profile, skills, experience, project links, certifications and publication |
+| `src/components/Hero.tsx` | Hero layout, navigation and terminal launch |
+| `public/hero-orbit.svg` | Local hero and footer artwork |
+| `public/resume.pdf` | Downloadable résumé |
+| `public/tracepad.png`, `public/polycast.png` | Featured project screenshots |
+| `src/components/Contact.tsx` | EmailJS contact form |
+
+## Get in touch
+
+[Email](mailto:chandanhiregoudra@gmail.com) · [GitHub](https://github.com/Chandanbh07) · [LinkedIn](https://www.linkedin.com/in/chandanagouda-hiregoudra-130a9a2b3/)

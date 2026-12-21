@@ -18,10 +18,10 @@ export default function Index() {
       <main className="bg-bg">
         <Hero onOpenTerminal={() => setTerminalOpen(true)} />
 
+        <Projects />
         <About />
         <Skills />
         <Experience />
-        <Projects />
         <Certifications />
         <Contact />
         <Footer />

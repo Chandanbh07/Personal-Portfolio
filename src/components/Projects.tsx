@@ -39,16 +39,16 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       }}
       viewport={{ once: true }}
       variants={fadeUp}
-      className="rounded-3xl border border-stroke bg-surface overflow-hidden h-full flex flex-col"
+      className="rounded-3xl border border-stroke bg-surface overflow-hidden h-full flex flex-col transition-colors hover:border-sky-300/30"
     >
       {/* Screenshot */}
       {project.image && (
-        <div className="relative h-72 overflow-hidden border-b border-stroke group">
+        <div className="relative aspect-video overflow-hidden border-b border-stroke group bg-bg">
           <img
             src={project.image}
             alt={project.title}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-contain object-center transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
         </div>
@@ -93,7 +93,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.liveDemo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-text-primary hover:opacity-70 transition-opacity"
+              className="inline-flex items-center gap-1.5 rounded-full bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-sky-200 transition-colors"
             >
               Live demo <span aria-hidden>↗</span>
             </a>

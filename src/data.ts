@@ -187,7 +187,7 @@ export const projects: Project[] = [
       "Tailwind CSS",
     ],
     github: "https://github.com/Chandanbh07/PolyCast",
-    liveDemo: "https://poly-cast-frontend.vercel.app/",
+    liveDemo: "https://poly-cast-frontend.vercel.app/demo",
     image: "/polycast.png",
   },
   {
