@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --bg: 220 31% 6%;
-  --surface: 220 25% 10%;
+  --bg: 170 25% 4%;
+  --surface: 168 18% 8%;
   --text: 210 20% 96%;
-  --muted: 214 14% 73%;
-  --stroke: 215 20% 20%;
+  --muted: 164 8% 73%;
+  --stroke: 166 19% 17%;
   --accent: 0 0% 96%;
 }
 
@@ -26,18 +26,18 @@ body {
 
 @layer utilities {
   .accent-gradient {
-    background-image: linear-gradient(90deg, #a6c3e9 0%, #6285cc 100%);
+    background-image: linear-gradient(90deg, #9be5d0 0%, #3eaa91 100%);
   }
 
   .accent-gradient-text {
-    background-image: linear-gradient(90deg, #a6c3e9 0%, #6285cc 100%);
+    background-image: linear-gradient(90deg, #9be5d0 0%, #3eaa91 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .animate-gradient-border {
-    background-image: linear-gradient(90deg, #a6c3e9, #6285cc, #a6c3e9);
+    background-image: linear-gradient(90deg, #9be5d0, #3eaa91, #9be5d0);
     background-size: 200% 200%;
     animation: gradient-shift 6s ease infinite;
   }
@@ -67,80 +67,70 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid #a6c3e9;
+  outline: 2px solid #9be5d0;
   outline-offset: 2px;
 }
 
-/* Cinematic landscape and a soft, overhead light source. */
+/* Deep black-green lighting and a low, abstract circuit horizon. */
 .hero-shell {
-  background: #060c18;
+  background: #040706;
 }
-.hero-landscape {
-  background: url('/hero-mountains.webp') center bottom / cover no-repeat;
+.hero-circuit-bg {
+  background:
+    radial-gradient(ellipse at 50% 22%, #1b44352f, transparent 37%),
+    radial-gradient(ellipse at 50% 78%, #0e3e3236, transparent 42%),
+    #040706;
 }
-.hero-shade {
-  background: linear-gradient(180deg, #02050c88 0%, transparent 28%, transparent 64%, #080d18a0 95%);
+.hero-circuit-art {
+  overflow: hidden;
 }
-.hero-spotlight {
+.hero-horizon {
   position: absolute;
-  top: clamp(105px, 15vh, 150px);
+  width: max(1600px, 155%);
+  height: 75%;
   left: 50%;
-  width: min(44vw, 460px);
-  height: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, #aac7ff 15%, #dcecff 50%, #aac7ff 85%, transparent);
-  filter: drop-shadow(0 0 9px #8bb5ff);
-  box-shadow: 0 2px 24px 8px #668bdf55, 0 28px 100px 20px #6088de25;
-}
-.hero-spotlight::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: -20%;
-  width: 140%;
-  height: clamp(160px, 32vh, 310px);
-  background: radial-gradient(ellipse at center top, #7b9ff440, transparent 70%);
-  transform-origin: center top;
-  animation: hero-light-breathe 8s ease-in-out infinite alternate;
-}
-@keyframes hero-light-breathe {
-  from { opacity: .7; transform: scaleX(.94); }
-  to { opacity: 1; transform: scaleX(1.06); }
+  top: 66%;
+  transform: translateX(-50%) rotate(-4deg);
+  border-radius: 50%;
+  border-top: 1px solid #84f1c563;
+  box-shadow: 0 -7px 20px #3fd7a42a, 0 -40px 100px #1e7a5f24;
+  background: radial-gradient(ellipse at 50% 0%, #164a3b46 0%, transparent 48%);
+  opacity: .65;
 }
 .hero-primary {
-  color: #101624;
-  border: 1px solid #e0eaff;
-  background: #f3f7ff;
-  box-shadow: 0 5px 24px #9bbffc35;
+  color: #06130e;
+  border: 1px solid #b5f2dc;
+  background: linear-gradient(135deg, #bcf6e3, #75d8b7);
+  box-shadow: 0 4px 25px #4de6aa27;
 }
 .hero-primary:hover {
-  background: #c5dbff;
-  box-shadow: 0 5px 32px #9bbffc55;
+  background: #c8ffe9;
+  box-shadow: 0 4px 30px #4de6aa42;
 }
 .footer-art {
-  background: linear-gradient(180deg, hsl(var(--bg)) 0%, #080f1970 35%, #080d18a0 100%), url('/hero-mountains.webp') center 88% / cover no-repeat;
+  background: radial-gradient(ellipse at center bottom, #23665150, transparent 72%);
 }
 /* Shared section rhythm and a restrained cool accent. */
 main > section:not(#home) {
   border-top: 1px solid hsl(var(--stroke) / .65);
 }
 main > section:nth-of-type(odd):not(#home) {
-  background: #0c111b;
+  background: #0a110f;
 }
 main > section:not(#home) h2 .font-display {
-  color: #a9c7e6;
+  color: #a7e5d1;
 }
 main > section:not(#home) .tracking-\[0\.3em\] {
-  color: #a9c7e6;
+  color: #a7e5d1;
 }
 .portfolio-card {
-  background: linear-gradient(145deg, #132136 0%, hsl(var(--surface)) 44%, #101827 100%);
+  background: linear-gradient(145deg, #10211c 0%, hsl(var(--surface)) 44%, #0b1512 100%);
   border: 1px solid hsl(var(--stroke));
   transition: border-color .2s ease, background-color .2s ease;
 }
 .portfolio-card:hover {
-  border-color: #4a6381;
-  background-color: #171f2d;
+  border-color: #3e7568;
+  background-color: #12201d;
 }
 .section-icon {
   display: grid;
@@ -148,12 +138,12 @@ main > section:not(#home) .tracking-\[0\.3em\] {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  border: 1px solid #344963;
-  background: #182638;
-  color: #c3dbf6;
+  border: 1px solid #284a41;
+  background: #132a25;
+  color: #a9ebd6;
 }
 
 @media (max-width: 639px) {
-  .hero-spotlight { top: 96px; width: 58vw; }
-  .hero-landscape { background-size: auto 82%; mask-image: linear-gradient(transparent, #000 28%); }
+  .hero-circuit-art img { width: 650px; max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
+  .hero-horizon { width: 900px; top: 70%; }
 }

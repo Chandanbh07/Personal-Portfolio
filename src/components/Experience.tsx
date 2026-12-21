@@ -15,7 +15,7 @@ export default function Experience() {
           className="mb-10 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-sky-300/60" />
+            <span className="w-8 h-px bg-emerald-300/60" />
             <span className="text-xs uppercase tracking-[0.3em] text-muted">
               Experience
             </span>
@@ -62,7 +62,7 @@ export default function Experience() {
                         {experience.title}
                       </h3>
 
-                      <p className="mt-1 font-medium text-sky-200">{experience.org}</p>
+                      <p className="mt-1 font-medium text-emerald-200">{experience.org}</p>
                       <p className="mt-1 text-sm text-muted">{experience.location}</p>
                     </div>
 
@@ -111,7 +111,7 @@ export default function Experience() {
         >
           <div className="section-icon shrink-0"><GraduationCap size={23} /></div>
           <div className="min-w-0 flex-1">
-            <p className="mb-2 text-xs uppercase tracking-wider text-sky-200">Education</p>
+            <p className="mb-2 text-xs uppercase tracking-wider text-emerald-200">Education</p>
             <h3 className="text-xl font-medium text-text-primary">{education.degree}</h3>
             <p className="mt-2 text-sm text-muted">{education.institution} · {education.location}</p>
             <p className="mt-2 text-sm text-muted">{education.period}</p>

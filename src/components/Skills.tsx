@@ -42,7 +42,7 @@ export default function Skills() {
           className="mb-12 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-sky-300/60" />
+            <span className="w-8 h-px bg-emerald-300/60" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Skills
             </span>
