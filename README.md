@@ -2,7 +2,7 @@
 
 Full Stack Developer based in Bangalore, India. I build responsive web applications, developer tools, blockchain products and machine learning projects.
 
-[**View live portfolio**](https://personal-portfolio-two-nu-62.vercel.app/) · [Download résumé](https://personal-portfolio-two-nu-62.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/chandanagouda-hiregoudra-130a9a2b3/)
+[**View live portfolio**](https://chandanagouda.vercel.app/) · [Download résumé](https://chandanagouda.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/chandanagouda-hiregoudra-130a9a2b3/)
 
 ## Featured projects
 
