@@ -82,6 +82,9 @@ body {
 .hero-visual {
   overflow: hidden;
 }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-sculpture-parallax { inset: -18px; will-change: transform; }
+}
 .hero-sculpture-image {
   background: url('/hero-sculpture.webp') center right / cover no-repeat;
   transform-origin: 76% 45%;
@@ -227,4 +230,15 @@ body {
     background: linear-gradient(180deg, #0a0a0b 0%, transparent 28%, transparent 80%, #0a0a0b 100%);
   }
   .hero-grid { opacity: .10; }
+}
+
+/* A quiet reading-progress line is the only scroll-linked navigation accent. */
+.site-scroll-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: #c9c9d1;
+  opacity: .65;
+  transform-origin: left center;
+  pointer-events: none;
 }

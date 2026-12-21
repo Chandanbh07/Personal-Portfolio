@@ -23,7 +23,7 @@ Computer Science and Engineering graduate and full stack developer based in Bang
 
 ## Portfolio features
 
-- Responsive dark design with locally hosted sculptural editorial artwork, slow cinematic motion and consistent editorial layouts and GSAP animations.
+- Responsive dark design with locally hosted sculptural editorial artwork, slow cinematic motion, gentle cursor parallax, consistent editorial layouts and coordinated scroll reveals and GSAP animations.
 - Featured project screenshots, live demos and source repositories.
 - About, technical skills, research experience, education, certifications and research publication.
 - Interactive terminal available from the main navigation and hero. Type `help` to discover commands including `projects`, `skills`, `experience`, `education` and `resume`.

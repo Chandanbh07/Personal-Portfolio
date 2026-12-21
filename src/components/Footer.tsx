@@ -1,4 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { editorialReveal } from "./editorialMotion";
 import { profile } from "../data";
 
 const QUICK_LINKS = [
@@ -12,7 +14,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-stroke">
       <div className="editorial-container">
-        <div className="py-16 md:py-20 grid md:grid-cols-[1fr_auto] gap-8 items-end">
+        <motion.div {...editorialReveal} className="py-16 md:py-20 grid md:grid-cols-[1fr_auto] gap-8 items-end">
           <div>
             <p className="editorial-label">Let's talk</p>
             <h2 className="editorial-heading">Got a project <em>in mind?</em></h2>
@@ -20,7 +22,7 @@ export default function Footer() {
           <a href={`mailto:${profile.email}`} className="editorial-link break-all border-b border-white/30 pb-2">
             {profile.email} <ArrowUpRight size={18} className="shrink-0"/>
           </a>
-        </div>
+        </motion.div>
         <div className="editorial-rule py-6 flex flex-col sm:flex-row gap-5 items-start sm:items-center justify-between">
           <div className="flex items-center gap-5 flex-wrap">
             {QUICK_LINKS.map((link) => (

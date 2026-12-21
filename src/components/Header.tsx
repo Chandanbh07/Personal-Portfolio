@@ -1,4 +1,5 @@
 import { Terminal } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { profile } from "../data";
 
 const NAV_LINKS = [
@@ -10,6 +11,9 @@ const NAV_LINKS = [
 ];
 
 export default function Header({ onOpenTerminal }: { onOpenTerminal: () => void }) {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 170, damping: 32, mass: 0.4 });
+  const reducedMotion = useReducedMotion();
   return (
     <nav aria-label="Main navigation" className="site-header fixed inset-x-0 top-0 z-50 border-b border-white/10">
       <div className="mx-auto max-w-7xl flex items-center justify-between gap-0 sm:gap-2 md:gap-8 px-2 sm:px-8 lg:px-12 py-3 md:py-4">
@@ -27,6 +31,7 @@ export default function Header({ onOpenTerminal }: { onOpenTerminal: () => void 
           <Terminal size={15} /> <span className="hidden sm:inline">Terminal</span>
         </button>
       </div>
+      {!reducedMotion && <motion.div className="site-scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />}
     </nav>
   );
 }

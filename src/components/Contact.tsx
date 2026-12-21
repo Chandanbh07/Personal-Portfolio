@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { FormEvent, ChangeEvent, SVGProps } from "react";
 import { motion } from "framer-motion";
+import { editorialReveal } from "./editorialMotion";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { profile } from "../data";
 import emailjs from "@emailjs/browser";
@@ -44,10 +45,7 @@ function SectionHeading({
   return (
     <div className="mb-12 md:mb-16 max-w-2xl">
       <motion.div
-        initial={{ opacity: 0, y: 25 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
+        {...editorialReveal}
       >
         <p className="editorial-label">{eyebrow}</p>
         <h2 className="editorial-heading mb-5">
@@ -148,10 +146,7 @@ export default function Contact() {
 
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            {...editorialReveal}
             className="border-b border-stroke"
           >
             {contactInfo.map(({ icon: Icon, label, value, href }) => (
@@ -202,10 +197,7 @@ export default function Contact() {
                     {/* Contact Form */}
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+            {...editorialReveal}
             className="editorial-rule pt-6 flex flex-col gap-7"
           >
             <div className="grid md:grid-cols-2 gap-5">

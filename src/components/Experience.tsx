@@ -1,17 +1,18 @@
 import { motion } from "framer-motion";
+import { editorialReveal } from "./editorialMotion";
 import { education, experiences } from "../data";
 
 export default function Experience() {
   return (
     <section id="experience" className="editorial-section">
       <div className="editorial-container">
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="mb-12 md:mb-16">
+        <motion.div {...editorialReveal} className="mb-12 md:mb-16">
           <p className="editorial-label">Experience</p>
           <h2 className="editorial-heading">Experience &amp; <em>education</em></h2>
         </motion.div>
 
         {experiences.map((experience, index) => (
-          <motion.article key={experience.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: index * .08 }} className="editorial-rule py-9 md:py-12 grid md:grid-cols-[.8fr_1.4fr] gap-6 md:gap-12 lg:gap-20">
+          <motion.article key={experience.title} {...editorialReveal} custom={index} className="editorial-rule py-9 md:py-12 grid md:grid-cols-[.8fr_1.4fr] gap-6 md:gap-12 lg:gap-20">
             <div>
               <p className="text-xs text-muted mb-4">{experience.period}</p>
               <h3 className="font-display text-4xl leading-none text-text-primary">{experience.title}</h3>
@@ -32,7 +33,7 @@ export default function Experience() {
             </div>
           </motion.article>
         ))}
-        <motion.article initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: .6 }} className="editorial-rule py-9 md:py-12 grid md:grid-cols-[.8fr_1.4fr] gap-5 md:gap-12 lg:gap-20 border-b border-stroke">
+        <motion.article {...editorialReveal} className="editorial-rule py-9 md:py-12 grid md:grid-cols-[.8fr_1.4fr] gap-5 md:gap-12 lg:gap-20 border-b border-stroke">
           <div>
             <p className="text-xs text-muted mb-4">{education.period}</p>
             <h3 className="font-display text-4xl leading-none text-text-primary">Education</h3>

@@ -9,11 +9,17 @@ interface HeroProps {
 
 export default function Hero({ onOpenTerminal }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
+  const sculptureRef = useRef<HTMLDivElement>(null);
   const [firstName, ...lastName] = profile.name.split(" ");
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const context = gsap.context(() => {
+    const hero = heroRef.current;
+    const sculpture = sculptureRef.current;
+    if (!hero || !sculpture) return;
+
+    const media = gsap.matchMedia();
+
+    media.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.from(".hero-reveal", {
         opacity: 0,
         y: 18,
@@ -21,14 +27,46 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
         stagger: 0.1,
         ease: "power3.out",
       });
-    }, heroRef);
-    return () => context.revert();
+    }, hero);
+
+    media.add("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)", () => {
+      const moveX = gsap.quickTo(sculpture, "x", { duration: 0.85, ease: "power3.out" });
+      const moveY = gsap.quickTo(sculpture, "y", { duration: 0.85, ease: "power3.out" });
+
+      const followPointer = (event: PointerEvent) => {
+        if (event.pointerType !== "mouse") return;
+        const bounds = hero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+        const y = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+        moveX(gsap.utils.clamp(-1, 1, x) * 14);
+        moveY(gsap.utils.clamp(-1, 1, y) * 9);
+      };
+
+      function resetPointer() {
+        moveX(0);
+        moveY(0);
+      }
+
+      hero.addEventListener("pointermove", followPointer);
+      hero.addEventListener("pointerleave", resetPointer);
+      hero.addEventListener("pointercancel", resetPointer);
+
+      return () => {
+        hero.removeEventListener("pointermove", followPointer);
+        hero.removeEventListener("pointerleave", resetPointer);
+        hero.removeEventListener("pointercancel", resetPointer);
+      };
+    });
+
+    return () => media.revert();
   }, []);
 
   return (
     <section ref={heroRef} id="home" className="hero-shell relative isolate overflow-hidden min-h-[100svh] flex items-center">
       <div aria-hidden="true" className="hero-visual absolute inset-0 pointer-events-none">
-        <div className="hero-sculpture-image absolute inset-0" />
+        <div ref={sculptureRef} className="hero-sculpture-parallax absolute inset-0">
+          <div className="hero-sculpture-image absolute inset-0" />
+        </div>
       </div>
       <div aria-hidden="true" className="hero-grid absolute inset-0 pointer-events-none" />
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-8 sm:pb-28">
