@@ -73,10 +73,10 @@ body {
 
 /* The artwork is bundled with the site and has its own reduced-motion rules. */
 .hero-shell {
-  background: #010203;
+  background: #05080d;
 }
-.galaxy-art {
-  background: url('/hero-galaxy.svg') center center / cover no-repeat;
+.hero-wave-art {
+  background: url('/hero-waves.svg') center center / cover no-repeat;
 }
 .footer-art {
   background: linear-gradient(180deg, hsl(var(--bg)) 0%, rgba(0, 0, 0, .38) 40%, rgba(0, 0, 0, .32) 100%), url('/hero-galaxy.svg') center 35% / cover no-repeat;

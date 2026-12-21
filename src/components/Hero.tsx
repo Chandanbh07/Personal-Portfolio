@@ -27,8 +27,7 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
   return (
     <section ref={heroRef} id="home" className="hero-shell relative isolate min-h-[100svh] overflow-hidden flex items-center">
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-        <div className="absolute inset-0 galaxy-art" />
-        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 hero-wave-art" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-bg to-transparent" />
       </div>
 
@@ -49,7 +48,7 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
               Explore my work <ArrowUpRight size={17}/>
             </a>
             <a href="/resume.pdf" download className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm text-text-primary transition hover:border-sky-300">
-              Resume <Download size={16}/>
+              Download résumé <Download size={16}/>
             </a>
             <button type="button" onClick={onOpenTerminal} className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm text-sky-200 hover:bg-white/5">
               <Terminal size={17}/> Interactive terminal
