@@ -176,3 +176,18 @@ footer { padding-bottom: 90px; }
 .hero-db { left: auto; right: 11%; top: 35%; }
 .hero-git { right: 2%; top: 14%; }
 @media(max-width: 639px) { .hero-db { right: 6%; top: 34%; } .hero-git { right: 0; top: -16%; } }
+.role-stage { min-height: 1.72em; }
+.role-lines { display: flex; flex-direction: column; gap: .025em; }
+.role-line { display: block; white-space: nowrap; }
+.role-letter { position: relative; display: inline-block; }
+.letter-icon { position: absolute; display: grid; place-items: center; width: .32em; height: .32em; bottom: 83%; left: 50%; margin-left: -.16em; border-radius: 28%; background: #e1e9d9; color: #375e4f; border: 1px solid #c5d2bd; filter: drop-shadow(0 3px 3px #26392b22); transform-origin: center bottom; animation: letter-perch 3.4s ease-in-out infinite; }
+.letter-icon svg { width: 65%; height: 65%; }
+.letter-icon-second { background: #f2dfc8; color: #a66a35; border-color: #e0c9ad; animation-delay: -1.4s; }
+@keyframes letter-perch { 0%, 100% { transform: translateY(0) rotate(-7deg); } 45% { transform: translateY(-.04em) rotate(6deg); } 65% { transform: translateY(0) rotate(-2deg); } }
+.portfolio-nav { transition: none; }
+@media (max-width: 639px) { .role-stage { font-size: clamp(3rem, 12vw, 5.5rem); } }
+@media (prefers-reduced-motion: reduce) { .letter-icon { animation: none; } }
+.portfolio-nav-travel { transition: transform .65s cubic-bezier(.22,1,.36,1); }
+.portfolio-nav-travel.at-hero { transform: translateY(16px); }
+.portfolio-nav-travel.past-hero { transform: translateY(calc(100dvh - 100% - 16px)); }
+@media (prefers-reduced-motion: reduce) { .portfolio-nav-travel { transition: none; } }

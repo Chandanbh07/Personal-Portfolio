@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/Chandanbh07",
   linkedin: "https://www.linkedin.com/in/chandanagouda-hiregoudra-130a9a2b3/",
   tagline:
-    "Building modern, responsive, and scalable web applications that deliver seamless user experiences.",
+    "I build AI tools, developer platforms, and real-time web apps, taking projects from prototype to deployment.",
 };
 
 export const about = {

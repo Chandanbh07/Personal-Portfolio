@@ -19,7 +19,7 @@ export default function Header({ onOpenTerminal }: { onOpenTerminal: () => void 
     return () => observer.disconnect();
   }, []);
   return (
-    <nav aria-label="Main navigation" className={`portfolio-nav fixed inset-x-0 z-50 flex justify-center px-2 pointer-events-none ${atHero ? "nav-at-hero" : "nav-scrolled"}`}>
+    <nav aria-label="Main navigation" className={`portfolio-nav portfolio-nav-travel fixed inset-x-0 top-0 z-50 flex justify-center px-2 pointer-events-none ${atHero ? "at-hero" : "past-hero"}`}>
       <div className="pointer-events-auto max-w-full flex items-center gap-0 min-[360px]:gap-0.5 sm:gap-2 rounded-full border border-stroke bg-white/95 backdrop-blur-lg p-1.5 sm:p-2 shadow-xl shadow-slate-900/10">
         <a href="#home" aria-label="Home" className="flex h-8 sm:h-10 shrink-0 items-center rounded-full px-2 sm:px-4 font-semibold tracking-tight text-[#375e4f]">
           Chandan
