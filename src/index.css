@@ -152,3 +152,27 @@ footer { padding-bottom: 90px; }
 .featured-arrow { display: grid; place-items: center; position: absolute; top: 20px; right: 20px; height: 48px; width: 48px; border-radius: 50%; background: #fff; color: #243e35; }
 .featured-details { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding: 28px 0 0; }
 @media (max-width: 767px) { .featured-details { grid-template-columns: 1fr; gap: 14px; } .featured-visual { padding: 20px; border-radius: 14px; } .featured-arrow { height: 30px; width: 30px; top: 8px; right: 8px; } .featured-arrow svg { width: 16px; } .hero-tools { top: -24px; right: 2%; gap: 6px; } }
+.hero-word { overflow: visible; }
+.hero-word > span { position: relative; display: inline-block; }
+.hero-inline-icon, .hero-orbit { position: absolute; display: grid; place-items: center; width: clamp(25px, 4.5vw, 58px); aspect-ratio: 1; border-radius: 24%; border: 1px solid #d0d7c8; box-shadow: 0 5px 12px #243e351b; background: #e0ead7; color: #375e4f; pointer-events: none; animation: icon-drift 5s ease-in-out infinite; letter-spacing: 0; }
+.hero-inline-icon svg, .hero-orbit svg { width: 52%; height: 52%; }
+.hero-code { top: -13%; right: 1%; transform: rotate(8deg); }
+.hero-period { position: relative; }
+.hero-spark { background: #f3dfc6; color: #a36a31; top: 19%; right: -40%; animation-delay: -1.3s; }
+.hero-db { top: 42%; left: 43%; background: #dce5ea; color: #426379; animation-delay: -2.4s; }
+.hero-git { top: -5%; right: 7%; background: #e7dfeb; color: #756087; animation-delay: -.8s; }
+.featured-browser-reveal { width: 100%; max-width: 960px; }
+.portfolio-nav { transition: top .36s ease, bottom .36s ease, transform .36s ease; }
+.nav-at-hero { top: 20px; bottom: auto; }
+.nav-scrolled { bottom: 20px; top: auto; }
+@media(max-width: 639px) { .nav-at-hero { top: 12px; } .nav-scrolled { bottom: 12px; } .hero-git { right: 1%; top: -12%; } .hero-db { left: 42%; top: 40%; } .hero-spark { right: -35%; } }
+@media(prefers-reduced-motion: reduce) { .portfolio-nav { transition: none; } }
+@media(max-width: 639px) {
+  .portfolio-nav > div { gap: 0; padding: 5px; }
+  .portfolio-nav > div > a:first-child { padding-inline: 5px; font-size: 13px; }
+  .portfolio-nav > div > a:not(:first-child) { padding-inline: 4px; font-size: 10px; }
+  .portfolio-nav > div > button { padding-inline: 6px; }
+}
+.hero-db { left: auto; right: 11%; top: 35%; }
+.hero-git { right: 2%; top: 14%; }
+@media(max-width: 639px) { .hero-db { right: 6%; top: 34%; } .hero-git { right: 0; top: -16%; } }

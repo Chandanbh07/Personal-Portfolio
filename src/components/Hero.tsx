@@ -22,8 +22,8 @@ export default function Hero({ onOpenTerminal }: { onOpenTerminal: () => void })
           </div>
         </motion.div>
         <motion.div initial={reduced ? false : { opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .85, delay: .12 }} className="hero-title">
-          <span className="hero-word"><motion.span initial={reduced ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: .9, ease: [0.22, 1, 0.36, 1] }}>Full Stack</motion.span></span><span className="hero-word hero-title-accent"><motion.span initial={reduced ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: .9, delay: .15, ease: [0.22, 1, 0.36, 1] }}>Developer<span className="hero-period">.</span></motion.span></span>
-          <div className="hero-tools" aria-hidden="true"><span><Code2 /></span><span><Database /></span><span><GitBranch /></span><span><Sparkles /></span></div>
+          <span className="hero-word"><motion.span initial={reduced ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: .9, ease: [0.22, 1, 0.36, 1] }}>Full Stack<span className="hero-inline-icon hero-code" aria-hidden="true"><Code2 /></span></motion.span></span><span className="hero-word hero-title-accent"><motion.span initial={reduced ? false : { y: "110%" }} animate={{ y: 0 }} transition={{ duration: .9, delay: .15, ease: [0.22, 1, 0.36, 1] }}>Developer<span className="hero-period">.<span className="hero-inline-icon hero-spark" aria-hidden="true"><Sparkles /></span></span></motion.span></span>
+          <span className="hero-orbit hero-db" aria-hidden="true"><Database /></span><span className="hero-orbit hero-git" aria-hidden="true"><GitBranch /></span>
         </motion.div>
         <div className="flex justify-between items-center gap-4 border-t border-stroke mt-10 pt-5 text-sm text-muted">
           <a href="#work" className="flex items-center gap-2">Selected projects <ArrowDown size={15}/></a>

@@ -122,10 +122,10 @@ function FeaturedProject({ project, index }: { project: Project; index: number }
   return (
     <motion.article initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .8, ease: [0.22, 1, 0.36, 1] }} className="featured-project">
       <a href={project.liveDemo || project.github} target="_blank" rel="noreferrer" aria-label={project.title + " project demo"} className="featured-visual" style={{ backgroundColor: index % 2 ? "#dce8df" : "#e5dcef" }}>
-        <div className="featured-browser">
+        <motion.div className="featured-browser-reveal" initial={reduced ? false : { opacity: 0, scale: .94, y: 28 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true, amount: .22 }} transition={{ duration: .95, ease: [0.22, 1, 0.36, 1] }}><div className="featured-browser">
           <div className="featured-browser-bar"><i/><i/><i/><span>{project.title}</span></div>
           <img src={project.image} alt={project.title + " interface"} loading="lazy" />
-        </div>
+        </div></motion.div>
         <span className="featured-arrow"><ArrowUpRight size={23}/></span>
       </a>
       <div className="featured-details">

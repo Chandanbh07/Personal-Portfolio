@@ -1,5 +1,5 @@
 import { Terminal } from "lucide-react";
-import { profile } from "../data";
+import { useEffect, useState } from "react";
 
 const NAV_LINKS = [
   { label: "Work", href: "#work" },
@@ -10,14 +10,22 @@ const NAV_LINKS = [
 ];
 
 export default function Header({ onOpenTerminal }: { onOpenTerminal: () => void }) {
+  const [atHero, setAtHero] = useState(true);
+  useEffect(() => {
+    const hero = document.getElementById("home");
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setAtHero(entry.isIntersecting), { rootMargin: "-10% 0px -45% 0px" });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-2 pb-4 md:pb-6 pointer-events-none">
+    <nav aria-label="Main navigation" className={`portfolio-nav fixed inset-x-0 z-50 flex justify-center px-2 pointer-events-none ${atHero ? "nav-at-hero" : "nav-scrolled"}`}>
       <div className="pointer-events-auto max-w-full flex items-center gap-0 min-[360px]:gap-0.5 sm:gap-2 rounded-full border border-stroke bg-white/95 backdrop-blur-lg p-1.5 sm:p-2 shadow-xl shadow-slate-900/10">
-        <a href="#home" aria-label="Home" className="grid h-8 w-8 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-full border border-[#bccdbb] font-display italic text-[#375e4f]">
-          {profile.initials}
+        <a href="#home" aria-label="Home" className="flex h-8 sm:h-10 shrink-0 items-center rounded-full px-2 sm:px-4 font-semibold tracking-tight text-[#375e4f]">
+          Chandan
         </a>
         {NAV_LINKS.map((link) => (
-          <a key={link.label} href={link.href} className="rounded-full px-1 min-[360px]:px-1.5 md:px-3 py-2 text-[10px] min-[360px]:text-[11px] sm:text-sm text-muted hover:bg-[#e8eee1] hover:text-text-primary transition-colors">
+          <a key={link.label} href={link.href} className="rounded-full px-1 min-[360px]:px-1 md:px-3 py-2 text-[10px] min-[360px]:text-[10px] sm:text-sm text-muted hover:bg-[#e8eee1] hover:text-text-primary transition-colors">
             {link.label}
           </a>
         ))}
