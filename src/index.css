@@ -133,3 +133,22 @@ main > section:not(#home) .tracking-\[0\.3em\] { color: #375e4f; }
 @media (max-width: 640px) { .hero-title { font-size: clamp(3.5rem, 13vw, 6rem); } .hero-tools { top: -28px; right: 0; } }
 
 footer { padding-bottom: 90px; }
+.hero-primary { color: #fff; }
+.hero-word { display: block; overflow: hidden; padding-bottom: .11em; margin-bottom: -.11em; }
+.hero-word > span { display: block; }
+.hero-title { letter-spacing: -.075em; }
+.hero-tools { top: 12%; right: 3%; gap: 12px; transform: rotate(-7deg); }
+.hero-tools span { animation: icon-drift 5s ease-in-out infinite; box-shadow: 0 8px 18px #26392c12; }
+.hero-tools span:nth-child(4) { background: #f4dfc7; color: #ab7337; animation-delay: -2.6s; }
+@keyframes icon-drift { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(6deg); } }
+.featured-visual { display: grid; place-items: center; position: relative; padding: clamp(24px, 7vw, 92px); aspect-ratio: 1.9; overflow: hidden; border-radius: 20px; }
+.featured-browser { width: 100%; max-width: 960px; border-radius: 12px; overflow: hidden; border: 1px solid #ffffff80; background: white; box-shadow: 0 20px 60px #26322b35; transform: rotate(-1.2deg) translateY(4px); transition: transform .75s cubic-bezier(.22,1,.36,1); }
+.featured-project:nth-child(2n) .featured-browser { transform: rotate(1.2deg) translateY(4px); }
+.featured-visual:hover .featured-browser { transform: rotate(0) translateY(-3px) scale(1.025); }
+.featured-browser img { width: 100%; display: block; }
+.featured-browser-bar { display: flex; align-items: center; gap: 6px; padding: 10px 13px; background: #f8f8f7; font-size: 11px; color: #62685e; }
+.featured-browser-bar i { width: 7px; height: 7px; border-radius: 50%; background: #c2c5bc; }
+.featured-browser-bar span { margin-left: auto; }
+.featured-arrow { display: grid; place-items: center; position: absolute; top: 20px; right: 20px; height: 48px; width: 48px; border-radius: 50%; background: #fff; color: #243e35; }
+.featured-details { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding: 28px 0 0; }
+@media (max-width: 767px) { .featured-details { grid-template-columns: 1fr; gap: 14px; } .featured-visual { padding: 20px; border-radius: 14px; } .featured-arrow { height: 30px; width: 30px; top: 8px; right: 8px; } .featured-arrow svg { width: 16px; } .hero-tools { top: -24px; right: 2%; gap: 6px; } }

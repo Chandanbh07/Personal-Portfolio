@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { projects, type Project } from "../data";
 
 const fadeUp = {
@@ -116,6 +117,36 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
+function FeaturedProject({ project, index }: { project: Project; index: number }) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.article initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .8, ease: [0.22, 1, 0.36, 1] }} className="featured-project">
+      <a href={project.liveDemo || project.github} target="_blank" rel="noreferrer" aria-label={project.title + " project demo"} className="featured-visual" style={{ backgroundColor: index % 2 ? "#dce8df" : "#e5dcef" }}>
+        <div className="featured-browser">
+          <div className="featured-browser-bar"><i/><i/><i/><span>{project.title}</span></div>
+          <img src={project.image} alt={project.title + " interface"} loading="lazy" />
+        </div>
+        <span className="featured-arrow"><ArrowUpRight size={23}/></span>
+      </a>
+      <div className="featured-details">
+        <div>
+          <p className="text-xs uppercase tracking-widest text-muted mb-3">{project.category}</p>
+          <h3 className="text-3xl md:text-5xl leading-none tracking-tight font-medium">{project.title}</h3>
+        </div>
+        <div>
+          <p className="text-sm md:text-base text-muted leading-relaxed">{project.description}</p>
+          <div className="flex flex-wrap gap-2 my-5">
+            {project.stack.map(tech => <span key={tech} className="rounded-full border border-stroke px-3 py-1 text-xs">{tech}</span>)}
+          </div>
+          <div className="flex items-center gap-5 text-sm font-medium">
+            {project.liveDemo && <a className="inline-flex items-center gap-1 hover:underline" href={project.liveDemo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight size={15}/></a>}
+            <a className="inline-flex items-center gap-1 hover:underline" href={project.github} target="_blank" rel="noreferrer">Source code <ArrowUpRight size={15}/></a>
+          </div>
+        </div>
+      </div>
+    </motion.article>
+  );
+}
 export default function Projects() {
   const featuredProjects = projects.filter((project) => project.image);
   const otherProjects = projects.filter((project) => !project.image);
@@ -140,7 +171,7 @@ export default function Projects() {
           </div>
 
           <h2 className="text-4xl md:text-5xl font-body font-medium tracking-tight text-text-primary mb-3">
-            Featured <span className="font-display italic">projects</span>
+            Featured work
           </h2>
 
           <p className="text-sm md:text-base text-muted max-w-md">
@@ -151,9 +182,9 @@ export default function Projects() {
 
         {/* Featured Projects (with images) */}
         {featuredProjects.length > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+          <div className="flex flex-col gap-16 md:gap-24 mb-16">
             {featuredProjects.map((project, index) => (
-              <ProjectCard
+              <FeaturedProject
                 key={project.title}
                 project={project}
                 index={index}
