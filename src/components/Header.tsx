@@ -11,17 +11,17 @@ const NAV_LINKS = [
 
 export default function Header({ onOpenTerminal }: { onOpenTerminal: () => void }) {
   return (
-    <nav aria-label="Main navigation" className="fixed inset-x-0 top-0 z-50 flex justify-center px-2 pt-4 md:pt-6 pointer-events-none">
-      <div className="pointer-events-auto max-w-full flex items-center gap-0 min-[360px]:gap-0.5 sm:gap-2 rounded-full border border-white/15 bg-surface/95 backdrop-blur-lg p-1.5 sm:p-2 shadow-xl shadow-black/40">
-        <a href="#home" aria-label="Home" className="grid h-8 w-8 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-full border border-amber-200/40 font-display italic text-amber-100">
+    <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-50 flex justify-center px-2 pb-4 md:pb-6 pointer-events-none">
+      <div className="pointer-events-auto max-w-full flex items-center gap-0 min-[360px]:gap-0.5 sm:gap-2 rounded-full border border-stroke bg-white/95 backdrop-blur-lg p-1.5 sm:p-2 shadow-xl shadow-slate-900/10">
+        <a href="#home" aria-label="Home" className="grid h-8 w-8 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-full border border-[#bccdbb] font-display italic text-[#375e4f]">
           {profile.initials}
         </a>
         {NAV_LINKS.map((link) => (
-          <a key={link.label} href={link.href} className="rounded-full px-1 min-[360px]:px-1.5 md:px-3 py-2 text-[10px] min-[360px]:text-[11px] sm:text-sm text-muted hover:bg-white/5 hover:text-white transition-colors">
+          <a key={link.label} href={link.href} className="rounded-full px-1 min-[360px]:px-1.5 md:px-3 py-2 text-[10px] min-[360px]:text-[11px] sm:text-sm text-muted hover:bg-[#e8eee1] hover:text-text-primary transition-colors">
             {link.label}
           </a>
         ))}
-        <button type="button" onClick={onOpenTerminal} className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 sm:px-4 py-2 text-xs sm:text-sm text-white hover:bg-amber-200/20 transition-colors" aria-label="Open interactive terminal">
+        <button type="button" onClick={onOpenTerminal} className="flex items-center gap-1.5 rounded-full bg-[#e8eee1] px-2 sm:px-4 py-2 text-xs sm:text-sm text-text-primary hover:bg-[#dce7d6] transition-colors" aria-label="Open interactive terminal">
           <Terminal size={15} /> <span className="hidden sm:inline">Terminal</span>
         </button>
       </div>

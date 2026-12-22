@@ -31,7 +31,7 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/10">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-10 lg:px-16 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-stroke">
           <div className="flex items-center gap-6">
             {QUICK_LINKS.map((link) => (
               <a

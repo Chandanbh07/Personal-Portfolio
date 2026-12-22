@@ -15,9 +15,9 @@ const fadeUp = {
 };
 
 const ACCENTS: Record<Project["accent"], string> = {
-  green: "#bdac8b",
-  violet: "#c7a98a",
-  blue: "#cbbda5",
+  green: "#33775d",
+  violet: "#6359a1",
+  blue: "#375d92",
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -31,7 +31,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       whileHover={{
         y: -3,
         scale: 1,
-        boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
+        boxShadow: "0 20px 50px rgba(35,48,38,0.10)",
         transition: {
           duration: 0.25,
           ease: "easeOut",
@@ -93,7 +93,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.liveDemo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-amber-100 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-text-primary px-4 py-2 text-sm font-medium text-bg hover:bg-[#375d92] transition-colors"
             >
               Live demo <span aria-hidden>↗</span>
             </a>
@@ -133,7 +133,7 @@ export default function Projects() {
           className="mb-12 md:mb-14"
         >
           <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-amber-200/60" />
+            <span className="w-8 h-px bg-[#8ca6cc]" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
               Selected Work
             </span>
@@ -151,7 +151,7 @@ export default function Projects() {
 
         {/* Featured Projects (with images) */}
         {featuredProjects.length > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
             {featuredProjects.map((project, index) => (
               <ProjectCard
                 key={project.title}

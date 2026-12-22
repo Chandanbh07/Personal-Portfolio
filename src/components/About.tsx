@@ -27,7 +27,7 @@ export default function About() {
           {/* Left Content */}
           <div className="md:col-span-7">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-px bg-amber-200/60" />
+              <span className="w-8 h-px bg-[#8ca6cc]" />
               <span className="text-xs uppercase tracking-[0.3em] text-muted">
                 {about.eyebrow}
               </span>
@@ -79,7 +79,7 @@ export default function About() {
                 }}
                 className="portfolio-card rounded-2xl p-5 sm:p-6"
               >
-                <span className="block text-3xl md:text-4xl font-display italic text-amber-100">
+                <span className="block text-3xl md:text-4xl font-display italic text-[#375d92]">
                   {stat.value}
                 </span>
 

@@ -50,14 +50,14 @@ function SectionHeading({
         transition={{ duration: 0.7 }}
       >
         <div className="flex items-center gap-3 mb-4">
-          <span className="w-8 h-px bg-amber-200/60" />
+          <span className="w-8 h-px bg-[#8ca6cc]" />
 
-          <span className="text-xs uppercase tracking-[0.3em] text-white/55">
+          <span className="text-xs uppercase tracking-[0.3em] text-muted">
             {eyebrow}
           </span>
         </div>
 
-        <h2 className="text-4xl md:text-5xl font-body font-medium tracking-tight text-white mb-4">
+        <h2 className="text-4xl md:text-5xl font-body font-medium tracking-tight text-text-primary mb-4">
           {title.split(" ").map((word, i, arr) =>
             i === arr.length - 1 ? (
               <span key={i} className="font-display italic">
@@ -70,7 +70,7 @@ function SectionHeading({
           )}
         </h2>
 
-        <p className="text-base md:text-lg text-white/60 leading-relaxed max-w-xl">
+        <p className="text-base md:text-lg text-muted leading-relaxed max-w-xl">
           {subtitle}
         </p>
       </motion.div>
@@ -182,7 +182,7 @@ export default function Contact() {
                   {href ? (
                     <a
                       href={href}
-                      className="text-text-primary hover:text-white transition-colors"
+                      className="text-text-primary hover:text-text-primary transition-colors"
                     >
                       {value}
                     </a>
@@ -230,32 +230,32 @@ export default function Contact() {
               <input
                 type="text"
                 name="name"
-                placeholder="Your name"
+                placeholder="Your name" aria-label="Your name"
                 value={form.name}
                 onChange={handleChange}
                 required
-                className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none transition-all duration-300 hover:border-white/20 focus:border-white/40"
+                className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none transition-all duration-300 hover:border-[#a9bcd5] focus:border-[#476b9d]"
               />
 
               <input
                 type="email"
                 name="email"
-                placeholder="Your email"
+                placeholder="Your email" aria-label="Your email"
                 value={form.email}
                 onChange={handleChange}
                 required
-                className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none transition-all duration-300 hover:border-white/20 focus:border-white/40"
+                className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none transition-all duration-300 hover:border-[#a9bcd5] focus:border-[#476b9d]"
               />
             </div>
 
             <textarea
               name="message"
-              placeholder="Tell me about your project..."
+              placeholder="Tell me about your project..." aria-label="Your message"
               rows={6}
               value={form.message}
               onChange={handleChange}
               required
-              className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none resize-none transition-all duration-300 hover:border-white/20 focus:border-white/40"
+              className="rounded-xl border border-stroke bg-bg px-4 py-3 text-text-primary placeholder:text-muted outline-none resize-none transition-all duration-300 hover:border-[#a9bcd5] focus:border-[#476b9d]"
             />
 
             <motion.button
